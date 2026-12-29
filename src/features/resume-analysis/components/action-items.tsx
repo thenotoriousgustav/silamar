@@ -25,7 +25,7 @@ export function ActionItems({ data }: ActionItemsProps) {
 
   return (
     <div className="border-border space-y-4 border p-5">
-      <h3 className="text-xs font-bold tracking-wider uppercase">
+      <h3 className="text-xs font-bold tracking-wider ">
         🎯 Action Items Prioritas
       </h3>
 

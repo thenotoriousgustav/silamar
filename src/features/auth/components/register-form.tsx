@@ -7,6 +7,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth/client";
 
 import { type RegisterForm, registerSchema } from "../schemas";
@@ -39,7 +41,7 @@ export function RegisterFormComponent() {
           setIsLoading(false);
         },
         onSuccess: () => {
-          toast.success("Akun berhasil dibuat! Selamat datang 🎉");
+          toast.success("Akun berhasil dibuat.");
           router.push("/dashboard");
           router.refresh();
         },
@@ -50,77 +52,111 @@ export function RegisterFormComponent() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
-        <label className="text-surface-200 mb-1.5 block text-sm font-medium">
-          Nama Lengkap
+        <label
+          htmlFor="input-name"
+          className="mb-1.5 block text-sm font-medium"
+        >
+          Nama lengkap
         </label>
-        <input
+        <Input
           {...register("name")}
           id="input-name"
+          autoComplete="name"
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "input-name-error" : undefined}
           type="text"
           placeholder="Budi Santoso"
-          className={`bg-surface-800 placeholder-surface-300 focus:border-brand-500 focus:ring-brand-500/20 w-full rounded-none border border-white/10 px-4 py-3 text-sm text-white transition-all outline-none focus:ring-2 ${
-            errors.name ? "border-red-500/50" : ""
-          }`}
+          className="bg-background h-11 px-3 text-sm md:text-sm"
         />
         {errors.name && (
-          <p className="mt-1 text-xs text-red-400">{errors.name.message}</p>
+          <p id="input-name-error" className="text-destructive mt-1 text-sm">
+            {errors.name.message}
+          </p>
         )}
       </div>
 
       <div>
-        <label className="text-surface-200 mb-1.5 block text-sm font-medium">
+        <label
+          htmlFor="input-email"
+          className="mb-1.5 block text-sm font-medium"
+        >
           Email
         </label>
-        <input
+        <Input
           {...register("email")}
           id="input-email"
+          autoComplete="email"
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "input-email-error" : undefined}
           type="email"
           placeholder="kamu@email.com"
-          className={`bg-surface-800 placeholder-surface-300 focus:border-brand-500 focus:ring-brand-500/20 w-full rounded-none border border-white/10 px-4 py-3 text-sm text-white transition-all outline-none focus:ring-2 ${
-            errors.email ? "border-red-500/50" : ""
-          }`}
+          className="bg-background h-11 px-3 text-sm md:text-sm"
         />
         {errors.email && (
-          <p className="mt-1 text-xs text-red-400">{errors.email.message}</p>
+          <p id="input-email-error" className="text-destructive mt-1 text-sm">
+            {errors.email.message}
+          </p>
         )}
       </div>
 
       <div>
-        <label className="text-surface-200 mb-1.5 block text-sm font-medium">
-          Password
+        <label
+          htmlFor="input-password"
+          className="mb-1.5 block text-sm font-medium"
+        >
+          Kata sandi
         </label>
         <div className="relative">
-          <input
+          <Input
             {...register("password")}
             id="input-password"
+            autoComplete="new-password"
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={
+              errors.password
+                ? "input-password-help input-password-error"
+                : "input-password-help"
+            }
             type={showPassword ? "text" : "password"}
-            placeholder="Min. 8 karakter"
-            className={`bg-surface-800 placeholder-surface-300 focus:border-brand-500 focus:ring-brand-500/20 w-full rounded-none border border-white/10 px-4 py-3 text-sm text-white transition-all outline-none focus:ring-2 ${
-              errors.password ? "border-red-500/50" : ""
-            }`}
+            className="bg-background h-11 px-3 pr-12 text-sm md:text-sm"
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="text-surface-400 hover:text-surface-200 absolute top-1/2 right-3 -translate-y-1/2"
+            aria-label={
+              showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"
+            }
+            aria-controls="input-password"
+            className="text-muted-foreground hover:bg-muted hover:text-foreground absolute inset-y-1 right-1 grid w-9 place-items-center rounded-md"
           >
             {showPassword ? (
-              <EyeOff className="h-4 w-4" />
+              <EyeOff aria-hidden="true" className="h-4 w-4" />
             ) : (
-              <Eye className="h-4 w-4" />
+              <Eye aria-hidden="true" className="h-4 w-4" />
             )}
           </button>
         </div>
+        <p
+          id="input-password-help"
+          className="text-muted-foreground mt-1 text-sm"
+        >
+          Minimal 8 karakter, dengan huruf kapital dan angka.
+        </p>
         {errors.password && (
-          <p className="mt-1 text-xs text-red-400">{errors.password.message}</p>
+          <p
+            id="input-password-error"
+            className="text-destructive mt-1 text-sm"
+          >
+            {errors.password.message}
+          </p>
         )}
       </div>
 
-      <button
+      <Button
         type="submit"
         id="btn-submit-register"
         disabled={isLoading}
-        className="bg-primary hover:bg-primary/90 hover:shadow-primary/30 text-primary-foreground flex w-full items-center justify-center gap-2 rounded-none py-3 text-sm font-bold transition-all hover:shadow-lg disabled:opacity-50"
+        className="h-11 w-full text-sm font-semibold"
       >
         {isLoading ? (
           <>
@@ -128,9 +164,9 @@ export function RegisterFormComponent() {
             Daftar...
           </>
         ) : (
-          "Daftar Sekarang"
+          "Daftar"
         )}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -12,7 +12,7 @@ export function AnalyzerContentQuality({ data }: AnalyzerContentQualityProps) {
   return (
     <div className="border-border space-y-4 border p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-bold tracking-wider uppercase">
+        <h3 className="text-xs font-bold tracking-wider ">
           ✍️ Kualitas Konten
         </h3>
         <span
@@ -24,7 +24,7 @@ export function AnalyzerContentQuality({ data }: AnalyzerContentQualityProps) {
 
       {/* Bullet Points Analysis */}
       <div className="bg-muted/30 space-y-2 p-3">
-        <h4 className="text-[10px] font-bold tracking-wider uppercase">
+        <h4 className="text-[10px] font-bold tracking-wider ">
           Bullet Points
         </h4>
         <div className="grid grid-cols-2 gap-2">
@@ -49,7 +49,7 @@ export function AnalyzerContentQuality({ data }: AnalyzerContentQualityProps) {
 
         {data.bulletPoints.examples && (
           <div className="space-y-1.5 pt-1">
-            <p className="text-[9px] font-bold tracking-wider uppercase">
+            <p className="text-[9px] font-bold tracking-wider ">
               Contoh Perbaikan:
             </p>
             <div className="flex items-center gap-2">
@@ -67,7 +67,7 @@ export function AnalyzerContentQuality({ data }: AnalyzerContentQualityProps) {
 
       {/* Action Verbs */}
       <div className="bg-muted/30 space-y-2 p-3">
-        <h4 className="text-[10px] font-bold tracking-wider uppercase">
+        <h4 className="text-[10px] font-bold tracking-wider ">
           Action Verbs
         </h4>
         <div className="flex flex-wrap gap-1">
@@ -90,7 +90,7 @@ export function AnalyzerContentQuality({ data }: AnalyzerContentQualityProps) {
         </div>
         {data.actionVerbs.suggestions.length > 0 && (
           <div className="pt-1">
-            <p className="text-[9px] font-bold tracking-wider uppercase">
+            <p className="text-[9px] font-bold tracking-wider ">
               Disarankan:
             </p>
             <div className="mt-1 flex flex-wrap gap-1">
@@ -110,7 +110,7 @@ export function AnalyzerContentQuality({ data }: AnalyzerContentQualityProps) {
       {/* Writing Quality */}
       <div className="bg-muted/30 space-y-2 p-3">
         <div className="flex items-center justify-between">
-          <h4 className="text-[10px] font-bold tracking-wider uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider ">
             Kualitas Penulisan
           </h4>
           <span className="text-[10px] font-bold">

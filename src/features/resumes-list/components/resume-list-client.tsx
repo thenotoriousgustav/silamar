@@ -3,7 +3,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
-  Briefcase,
   Copy,
   FileText,
   Loader2,
@@ -13,6 +12,7 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -28,6 +28,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -35,6 +36,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 // eslint-disable-next-line import/no-restricted-paths -- Resumes list needs resume creation actions
 import {
   createEmptyResumeAction,
@@ -46,9 +48,9 @@ import {
 } from "@/features/resumes-list/actions";
 import { duplicateResumeAction } from "@/features/resumes-list/actions/duplicate-resume";
 import { bulkDeleteResumesAction } from "@/features/resumes-list/actions/bulk-delete-resumes";
+// eslint-disable-next-line import/no-restricted-paths -- CV cards share the PDF renderer with the preview drawer
+import { ResumePreview } from "@/features/resume-builder/components/resume-preview";
 import type { ResumeContent, ResumeTemplateId } from "@/types/resume";
-import { calculateCompleteness } from "@/features/resumes-list/utils/completeness";
-import { DocumentCard } from "@/shared/document-card";
 import { EmptyState } from "@/shared/empty-state";
 import { LoadingOverlay } from "@/shared/loading-spinner";
 import { PageHeader } from "@/shared/page-header";
@@ -89,7 +91,6 @@ export function ResumeListClient({ initialResumes }: ResumeListClientProps) {
 
   // Bulk selection
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [isBulkMode, setIsBulkMode] = useState(false);
 
   const queryClient = useQueryClient();
 
@@ -178,7 +179,6 @@ export function ResumeListClient({ initialResumes }: ResumeListClientProps) {
       toast.success(`${result.data.deletedCount} resume berhasil dihapus`);
       queryClient.invalidateQueries({ queryKey: ["resumes"] });
       setSelectedIds(new Set());
-      setIsBulkMode(false);
     },
     onError: () => {
       toast.error("Gagal menghapus resume");
@@ -257,36 +257,25 @@ export function ResumeListClient({ initialResumes }: ResumeListClientProps) {
         title="Resume"
         description="Buat dan kelola resume ATS-friendly kamu"
       >
-        <div className="flex items-center gap-3">
+        <div className="flex w-full flex-wrap items-center gap-3">
           {/* Search */}
-          <div className="border-border bg-background relative flex items-center rounded-none border">
-            <Search className="text-muted-foreground absolute left-3 h-4 w-4" />
-            <input
-              type="text"
+          <div className="relative w-48 max-w-full">
+            <Search
+              aria-hidden="true"
+              className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+            />
+            <Input
+              type="search"
+              aria-label="Cari resume"
               placeholder="Cari resume..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-9 w-48 bg-transparent pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground"
+              className="bg-background h-9 pr-3 pl-9 text-sm md:text-sm"
             />
           </div>
 
-          {/* Bulk mode toggle */}
-          {resumesList.length > 1 && (
-            <Button
-              variant={isBulkMode ? "secondary" : "outline"}
-              size="sm"
-              className="h-9"
-              onClick={() => {
-                setIsBulkMode(!isBulkMode);
-                setSelectedIds(new Set());
-              }}
-            >
-              {isBulkMode ? "Batal" : "Pilih"}
-            </Button>
-          )}
-
           {/* Bulk delete button */}
-          {isBulkMode && selectedIds.size > 0 && (
+          {selectedIds.size > 0 && (
             <Button
               variant="destructive"
               size="sm"
@@ -305,7 +294,7 @@ export function ResumeListClient({ initialResumes }: ResumeListClientProps) {
 
           <Button
             onClick={() => setIsTemplateSelectOpen(true)}
-            className="bg-primary hover:bg-primary/90 hover:shadow-primary/30 text-primary-foreground flex items-center gap-2 px-4 py-5 text-sm font-semibold transition-all hover:shadow-md"
+            className="h-9 gap-2 px-4 text-sm font-semibold"
           >
             <Plus className="h-4 w-4" />
             Buat Resume Baru
@@ -329,92 +318,76 @@ export function ResumeListClient({ initialResumes }: ResumeListClientProps) {
           }
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),16rem))] gap-4">
           {filteredResumes.map((resume) => (
-            <div key={resume.id} className="relative">
-              {/* Bulk selection checkbox */}
-              {isBulkMode && (
-                <div className="absolute top-3 left-3 z-10">
-                  <input
-                    type="checkbox"
-                    checked={selectedIds.has(resume.id)}
-                    onChange={() => toggleSelection(resume.id)}
-                    className="h-4 w-4 accent-primary cursor-pointer"
-                  />
-                </div>
-              )}
-
-              <DocumentCard
-                title={resume.title}
-                updatedAt={resume.updatedAt}
-                icon={<FileText className="text-primary h-6 w-6" />}
-                onDelete={() => setResumeToDelete(resume.id)}
-                onDuplicate={() => duplicateMutation.mutate(resume.id)}
-                onClick={() => {
-                  if (isBulkMode) {
-                    toggleSelection(resume.id);
-                    return;
-                  }
-                  setSelectedResumeForPreview(resume);
-                  setIsPreviewOpen(true);
-                }}
-                href={`/resume-builder/${resume.id}`}
-                linkText="Edit Resume"
-                className={selectedIds.has(resume.id) ? "ring-2 ring-primary" : ""}
+            <div key={resume.id} className="group/card relative">
+              <div
+                className={`bg-card absolute top-3 left-3 z-10 grid size-8 place-items-center rounded-md border shadow-sm transition-opacity group-focus-within/card:opacity-100 group-hover/card:opacity-100 ${selectedIds.has(resume.id) ? "" : "[@media(hover:hover)]:opacity-0"}`}
               >
-              {resume.atsScore !== null && (
-                <div className="mt-3 flex items-center gap-2">
-                  <div className="bg-muted h-1.5 flex-1 overflow-hidden rounded-none">
-                    <div
-                      className="from-primary to-primary/60 h-full bg-linear-to-r"
-                      style={{ width: `${resume.atsScore}%` }}
-                    />
-                  </div>
-                  <span className="text-primary text-xs font-medium">
-                    {resume.atsScore}% ATS
-                  </span>
-                </div>
-              )}
-              {/* Completeness Score */}
-              <div className="mt-4 space-y-2">
-                <div className="flex items-center justify-between text-[10px] font-bold tracking-wider uppercase">
-                  <span className="text-muted-foreground">
-                    Kelengkapan Data
-                  </span>
-                  <span className="text-primary">
-                    {calculateCompleteness(resume.content as any).score}%
-                  </span>
-                </div>
-                <div className="bg-muted h-1.5 w-full overflow-hidden rounded-none">
+                <Checkbox
+                  aria-label={`Pilih ${resume.title}`}
+                  checked={selectedIds.has(resume.id)}
+                  onCheckedChange={() => toggleSelection(resume.id)}
+                />
+              </div>
+
+              <article
+                className={`bg-card overflow-hidden rounded-2xl border ${selectedIds.has(resume.id) ? "ring-primary ring-2" : ""}`}
+              >
+                <div
+                  className={`relative overflow-hidden bg-white ${resume.content?.style?.paperSize === "letter" ? "aspect-[17/22]" : "aspect-[210/297]"}`}
+                >
                   <div
-                    className="bg-primary h-full transition-all"
-                    style={{
-                      width: `${calculateCompleteness(resume.content as any).score}%`,
+                    aria-hidden="true"
+                    inert
+                    className="pointer-events-none absolute inset-0"
+                  >
+                    <ResumePreview content={resume.content} firstPageOnly />
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`Lihat CV ${resume.title}`}
+                    className="absolute inset-0 w-full focus-visible:outline-offset-[-3px]"
+                    onClick={() => {
+                      setSelectedResumeForPreview(resume);
+                      setIsPreviewOpen(true);
                     }}
                   />
                 </div>
-              </div>
-              {/* Job Usage — compact count */}
-              <div className="border-border/50 mt-4 border-t pt-3">
-                <div className="text-muted-foreground flex items-center gap-1.5 text-[10px]">
-                  <Briefcase className="h-3 w-3" />
-                  <span>
-                    Digunakan di{" "}
-                    <span className="text-foreground font-semibold">
-                      {resume.jobUsages?.length || 0}
-                    </span>{" "}
-                    lamaran
-                  </span>
+                <div className="flex items-center gap-1 border-t px-3 py-2">
+                  <Link
+                    href={`/resume-builder/${resume.id}`}
+                    className="min-w-0 flex-1 truncate rounded-sm text-sm font-medium hover:underline"
+                  >
+                    {resume.title}
+                  </Link>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Duplikat CV"
+                    onClick={() => duplicateMutation.mutate(resume.id)}
+                  >
+                    <Copy aria-hidden="true" />
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Hapus CV"
+                    onClick={() => setResumeToDelete(resume.id)}
+                  >
+                    <Trash2 aria-hidden="true" />
+                  </Button>
                 </div>
-              </div>
-            </DocumentCard>
+              </article>
             </div>
           ))}
 
           {/* New resume card */}
           <button
             onClick={() => setIsTemplateSelectOpen(true)}
-            className="hover:border-primary/30 hover:bg-muted/50 border-border flex flex-col items-center justify-center rounded-none border border-dashed p-6 text-center transition-all"
+            className="hover:border-primary/30 hover:bg-muted/50 border-border flex min-h-48 flex-col items-center justify-center rounded-2xl border border-dashed p-6 text-center transition-all"
           >
             <div className="border-border mb-3 flex h-12 w-12 items-center justify-center border border-dashed">
               <Plus className="text-muted-foreground h-5 w-5" />
@@ -433,7 +406,7 @@ export function ResumeListClient({ initialResumes }: ResumeListClientProps) {
       >
         <AlertDialogContent className="bg-background border-border">
           <AlertDialogHeader>
-            <div className="bg-destructive/10 mb-2 flex h-12 w-12 items-center justify-center rounded-none">
+            <div className="bg-destructive/10 mb-2 flex h-12 w-12 items-center justify-center rounded-xl">
               <AlertTriangle className="text-destructive h-6 w-6" />
             </div>
             <AlertDialogTitle className="text-xl font-bold">
@@ -444,7 +417,7 @@ export function ResumeListClient({ initialResumes }: ResumeListClientProps) {
               secara permanen dari server kami.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="gap-2 sm:gap-0">
+          <AlertDialogFooter>
             <AlertDialogCancel className="bg-muted border-none">
               Batal
             </AlertDialogCancel>
@@ -487,9 +460,9 @@ export function ResumeListClient({ initialResumes }: ResumeListClientProps) {
                 setIsChoiceOpen(false);
                 handleStartFromScratch();
               }}
-              className="bg-muted/50 hover:border-primary/50 group hover:bg-muted border-border flex flex-col items-center gap-4 rounded-none border p-6 text-center transition-all"
+              className="bg-muted/50 hover:border-primary/50 group hover:bg-muted border-border flex flex-col items-center gap-4 rounded-xl border p-6 text-center transition-all"
             >
-              <div className="bg-primary/10 text-primary flex h-14 w-14 items-center justify-center rounded-none transition-transform group-hover:scale-110">
+              <div className="bg-primary/10 text-primary flex h-14 w-14 items-center justify-center rounded-xl transition-transform group-hover:scale-110">
                 <PencilLine className="h-7 w-7" />
               </div>
               <div>
@@ -507,9 +480,9 @@ export function ResumeListClient({ initialResumes }: ResumeListClientProps) {
                 setIsChoiceOpen(false);
                 setIsImportOpen(true);
               }}
-              className="bg-primary/5 border-primary/20 hover:border-primary/50 group hover:bg-primary/10 flex flex-col items-center gap-4 rounded-none border p-6 text-center transition-all"
+              className="bg-primary/5 border-primary/20 hover:border-primary/50 group hover:bg-primary/10 flex flex-col items-center gap-4 rounded-xl border p-6 text-center transition-all"
             >
-              <div className="bg-primary flex h-14 w-14 items-center justify-center rounded-none text-white shadow-lg transition-transform group-hover:scale-110">
+              <div className="bg-primary flex h-14 w-14 items-center justify-center rounded-xl text-white shadow-lg transition-transform group-hover:scale-110">
                 <Sparkles className="h-7 w-7" />
               </div>
               <div>

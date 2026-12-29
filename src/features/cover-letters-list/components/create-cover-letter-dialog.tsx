@@ -217,7 +217,7 @@ export function CreateCoverLetterDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="bg-background border-border rounded-none p-0 sm:max-w-2xl">
+      <DialogContent className="bg-background border-border p-0 sm:max-w-2xl">
         {/* ── Mode selection ── */}
         {mode === "select" && (
           <>
@@ -244,7 +244,7 @@ export function CreateCoverLetterDialog({
                   <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">
                     AI membuat cover letter personal dari resume & lowongan kamu
                   </p>
-                  <span className="text-emerald-500 mt-2.5 inline-block text-[10px] font-bold tracking-wider uppercase">
+                  <span className="text-emerald-500 mt-2.5 inline-block text-[10px] font-bold tracking-wider ">
                     Gratis
                   </span>
                 </div>
@@ -317,7 +317,7 @@ export function CreateCoverLetterDialog({
             <div className="custom-scrollbar max-h-[60vh] space-y-5 overflow-y-auto px-6 py-5">
               {/* Job Source Toggle */}
               <div className="space-y-2">
-                <Label className="text-xs font-bold tracking-wider uppercase">
+                <Label className="text-xs font-bold tracking-wider ">
                   Sumber Informasi Lowongan
                 </Label>
                 <div className="border-border grid grid-cols-2 border">
@@ -349,7 +349,7 @@ export function CreateCoverLetterDialog({
               {/* Job Tracker source */}
               {jobSource === "job-tracker" && (
                 <div className="space-y-2">
-                  <Label className="text-xs font-bold tracking-wider uppercase">
+                  <Label className="text-xs font-bold tracking-wider ">
                     Pilih Lamaran
                   </Label>
                   {isLoadingJobs ? (
@@ -373,10 +373,10 @@ export function CreateCoverLetterDialog({
                       value={selectedJobId}
                       onValueChange={setSelectedJobId}
                     >
-                      <SelectTrigger className="border-border rounded-none">
+                      <SelectTrigger className="border-border rounded-md">
                         <SelectValue placeholder="Pilih lamaran pekerjaan..." />
                       </SelectTrigger>
-                      <SelectContent className="rounded-none">
+                      <SelectContent>
                         {jobs.map((job) => (
                           <SelectItem key={job.id} value={job.id}>
                             <span className="font-medium">{job.position}</span>
@@ -413,7 +413,7 @@ export function CreateCoverLetterDialog({
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-bold tracking-wider uppercase">
+                      <Label className="text-xs font-bold tracking-wider ">
                         Job Title <span className="text-destructive">*</span>
                       </Label>
                       <input
@@ -425,7 +425,7 @@ export function CreateCoverLetterDialog({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-xs font-bold tracking-wider uppercase">
+                      <Label className="text-xs font-bold tracking-wider ">
                         Perusahaan <span className="text-destructive">*</span>
                       </Label>
                       <input
@@ -438,7 +438,7 @@ export function CreateCoverLetterDialog({
                     </div>
                   </div>
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-bold tracking-wider uppercase">
+                    <Label className="text-xs font-bold tracking-wider ">
                       Job Description{" "}
                       <span className="text-muted-foreground font-normal normal-case">
                         (opsional, tapi sangat disarankan)
@@ -449,7 +449,7 @@ export function CreateCoverLetterDialog({
                       onChange={(e) => setManualJobDesc(e.target.value)}
                       placeholder="Tempel job description di sini untuk hasil yang lebih personal..."
                       rows={4}
-                      className="border-border resize-none rounded-none text-sm"
+                      className="border-border resize-none rounded-md text-sm"
                     />
                   </div>
                 </div>
@@ -457,7 +457,7 @@ export function CreateCoverLetterDialog({
 
               {/* Resume picker */}
               <div className="space-y-2">
-                <Label className="text-xs font-bold tracking-wider uppercase">
+                <Label className="text-xs font-bold tracking-wider ">
                   Resume <span className="text-destructive">*</span>
                 </Label>
                 {isLoadingResumes ? (
@@ -482,10 +482,10 @@ export function CreateCoverLetterDialog({
                     value={selectedResumeId}
                     onValueChange={setSelectedResumeId}
                   >
-                    <SelectTrigger className="border-border rounded-none">
+                    <SelectTrigger className="border-border rounded-md">
                       <SelectValue placeholder="Pilih resume..." />
                     </SelectTrigger>
-                    <SelectContent className="rounded-none">
+                    <SelectContent>
                       {resumes.map((resume: any) => (
                         <SelectItem key={resume.id} value={resume.id}>
                           {resume.title}
@@ -503,7 +503,7 @@ export function CreateCoverLetterDialog({
 
               {/* Tone picker */}
               <div className="space-y-2">
-                <Label className="text-xs font-bold tracking-wider uppercase">
+                <Label className="text-xs font-bold tracking-wider ">
                   Tone
                 </Label>
                 <div className="border-border grid grid-cols-3 border">

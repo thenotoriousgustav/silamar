@@ -10,7 +10,7 @@ export function KeywordAnalysis({ data }: KeywordAnalysisProps) {
   return (
     <div className="border-border space-y-4 border p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-bold tracking-wider uppercase">
+        <h3 className="text-xs font-bold tracking-wider ">
           🔑 Analisis Keyword
         </h3>
         <span
@@ -23,7 +23,7 @@ export function KeywordAnalysis({ data }: KeywordAnalysisProps) {
       {/* Found Keywords */}
       {data.found.length > 0 && (
         <div className="space-y-1.5">
-          <h4 className="text-[10px] font-bold tracking-wider text-emerald-600 uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider text-emerald-600 ">
             ✓ Keyword Ditemukan
           </h4>
           <div className="flex flex-wrap gap-1">
@@ -45,7 +45,7 @@ export function KeywordAnalysis({ data }: KeywordAnalysisProps) {
       {/* Suggested Keywords */}
       {data.suggested.length > 0 && (
         <div className="space-y-1.5">
-          <h4 className="text-primary text-[10px] font-bold tracking-wider uppercase">
+          <h4 className="text-primary text-[10px] font-bold tracking-wider ">
             + Disarankan untuk Ditambahkan
           </h4>
           <div className="space-y-1">
@@ -75,7 +75,7 @@ export function KeywordAnalysis({ data }: KeywordAnalysisProps) {
       {/* Overused Keywords */}
       {data.overused.length > 0 && (
         <div className="space-y-1.5">
-          <h4 className="text-[10px] font-bold tracking-wider text-amber-600 uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider text-amber-600 ">
             ⚠️ Terlalu Umum / Berlebihan
           </h4>
           <div className="space-y-1">

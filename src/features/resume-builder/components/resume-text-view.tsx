@@ -37,7 +37,7 @@ export function ResumeTextView({ data }: ResumeTextViewProps) {
       {/* Experience */}
       {experience.length > 0 && (
         <section className="mb-4">
-          <h2 className="mb-1 border-b border-black pb-0.5 text-xs font-bold uppercase">
+          <h2 className="mb-1 border-b border-black pb-0.5 text-xs font-bold ">
             Work Experience
           </h2>
           {experience.map((exp, i) => (
@@ -67,7 +67,7 @@ export function ResumeTextView({ data }: ResumeTextViewProps) {
       {/* Education */}
       {education.length > 0 && (
         <section className="mb-4">
-          <h2 className="mb-1 border-b border-black pb-0.5 text-xs font-bold uppercase">
+          <h2 className="mb-1 border-b border-black pb-0.5 text-xs font-bold ">
             Education
           </h2>
           {education.map((edu, i) => (
@@ -92,7 +92,7 @@ export function ResumeTextView({ data }: ResumeTextViewProps) {
       {/* Skills */}
       {skills.length > 0 && (
         <section className="mb-4">
-          <h2 className="mb-1 border-b border-black pb-0.5 text-xs font-bold uppercase">
+          <h2 className="mb-1 border-b border-black pb-0.5 text-xs font-bold ">
             Skills
           </h2>
           {skills.map((skill, i) => (
@@ -107,7 +107,7 @@ export function ResumeTextView({ data }: ResumeTextViewProps) {
       {/* Projects */}
       {projects && projects.length > 0 && (
         <section className="mb-4">
-          <h2 className="mb-1 border-b border-black pb-0.5 text-xs font-bold uppercase">
+          <h2 className="mb-1 border-b border-black pb-0.5 text-xs font-bold ">
             Projects
           </h2>
           {projects.map((project, i) => (

@@ -265,7 +265,7 @@ export function PdfPreview({ content }: PdfPreviewProps) {
       {/* ── Toolbar ── */}
       <div className="flex items-center justify-between px-2">
         <div className="flex items-center gap-2">
-          <h2 className="text-muted-foreground text-sm font-semibold tracking-wider uppercase">
+          <h2 className="text-muted-foreground text-sm font-semibold tracking-wider ">
             Cover Letter Preview (Exact)
           </h2>
           {isGenerating && (

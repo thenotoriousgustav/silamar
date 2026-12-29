@@ -225,7 +225,7 @@ export function HighlightedResumePreview({
       <div className="border-border flex shrink-0 items-center justify-between gap-3 border-b px-4 py-2">
         {/* Legend */}
         <div className="flex items-center gap-3 overflow-x-auto">
-          <span className="text-muted-foreground shrink-0 text-[10px] font-bold tracking-wider uppercase">
+          <span className="text-muted-foreground shrink-0 text-[10px] font-bold tracking-wider ">
             Highlight:
           </span>
           {legendItems.map((item) => (
@@ -303,7 +303,7 @@ export function HighlightedResumePreview({
           style={{ left: tooltip.x, top: tooltip.y }}
         >
           <div
-            className={`rounded-none px-3 py-2 text-[10px] font-medium shadow-lg ${
+            className={`rounded-md px-3 py-2 text-[10px] font-medium shadow-lg ${
               tooltip.type === "red_flag"
                 ? "border-red-500/30 bg-red-950 text-red-200"
                 : tooltip.type === "keyword_found"

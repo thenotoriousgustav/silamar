@@ -6,8 +6,8 @@ import {
   Flame,
   LayoutDashboard,
   type LucideIcon,
+  ScanText,
   ScrollText,
-  Target,
 } from "lucide-react";
 
 export interface NavItem {
@@ -30,14 +30,14 @@ export const sidebarData = {
       icon: LayoutDashboard,
     },
     {
-      title: "Documents",
+      title: "Dokumen",
       url: "#",
       icon: Files,
       isActive: true,
       items: [
-        { title: "Resumes", url: "/documents/resumes", icon: FileUser },
+        { title: "CV", url: "/documents/resumes", icon: FileUser },
         {
-          title: "Cover Letter",
+          title: "Surat lamaran",
           url: "/documents/cover-letter",
           icon: ScrollText,
         },
@@ -46,24 +46,24 @@ export const sidebarData = {
   ],
   navTrackers: [
     {
-      title: "Job Tracker",
+      title: "Semua lamaran",
       url: "/job-tracker",
       icon: Briefcase,
     },
   ],
   navSecondary: [
     {
-      title: "Job Fit",
+      title: "Kecocokan lowongan",
       url: "/job-fit-analysis",
       icon: Crosshair,
     },
     {
-      title: "Skill Gap",
-      url: "/skill-gap",
-      icon: Target,
+      title: "Analisis CV",
+      url: "/resume-analysis",
+      icon: ScanText,
     },
     {
-      title: "Mock Resume 🔥",
+      title: "Ulas CV",
       url: "/mock-resume",
       icon: Flame,
     },

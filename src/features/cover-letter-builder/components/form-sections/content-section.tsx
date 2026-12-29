@@ -45,7 +45,7 @@ export function ContentSection({
           <div className="space-y-2">
             <Label
               htmlFor="cl-subject"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Subjek Surat
             </Label>
@@ -60,7 +60,7 @@ export function ContentSection({
 
           {/* Message body — Lexical rich text editor */}
           <div className="space-y-2">
-            <Label className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+            <Label className="text-muted-foreground text-xs font-medium tracking-wider ">
               Pesan
             </Label>
             <Editor

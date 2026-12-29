@@ -1,0 +1,22 @@
+/* Keep OFL.txt with this file. */
+.marketing-layout { font-family: "Public Sans", system-ui, sans-serif; }
+.marketing-layout .ts-title {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 575;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("./public-sans.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("./bricolage-grotesque.woff2") format("woff2");
+}

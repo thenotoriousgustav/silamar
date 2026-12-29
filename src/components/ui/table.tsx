@@ -8,7 +8,22 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      role="region"
+      aria-label="Data tabel"
+      tabIndex={0}
+      onKeyDown={(event) => {
+        const scroller = event.currentTarget;
+        if (
+          event.target !== scroller ||
+          scroller.scrollWidth <= scroller.clientWidth
+        )
+          return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          scroller.scrollBy({ left: event.key === "ArrowLeft" ? -80 : 80 });
+        }
+      }}
+      className="focus-visible:outline-ring relative w-full overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2"
     >
       <table
         data-slot="table"

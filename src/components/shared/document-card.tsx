@@ -40,13 +40,13 @@ export function DocumentCard({
       role={onClick ? "button" : undefined}
       onClick={onClick}
       className={cn(
-        "glass group hover:border-primary/30 hover:shadow-primary/10 p-6 transition-all hover:shadow-lg",
+        "glass group hover:border-primary/30 p-6 transition-colors",
         onClick && "cursor-pointer",
         className,
       )}
     >
       <div className="mb-4 flex items-start justify-between">
-        <div className="bg-primary/20 flex h-12 w-12 items-center justify-center">
+        <div className="bg-secondary flex h-12 w-12 items-center justify-center rounded-xl">
           {icon}
         </div>
         <div className="flex items-center -mt-2 -mr-2 gap-1">
@@ -89,7 +89,7 @@ export function DocumentCard({
       )}
 
       <p className="text-muted-foreground mt-1 text-xs">
-        Diupdate {formatDate(updatedAt)}
+        Diperbarui {formatDate(updatedAt)}
       </p>
 
       {children}

@@ -3,147 +3,146 @@
 import { Menu, X, Zap } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
+import { Button } from "@/components/ui/button";
 import { signOut, useSession } from "@/lib/auth/client";
 
 const navLinks = [
-  { href: "#fitur", label: "Fitur" },
-  { href: "#simulator", label: "ATS Simulator" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#fitur", label: "Fitur" },
+  { href: "/#simulator", label: "Simulasi ATS" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { data: session } = useSession();
   const router = useRouter();
 
+  async function handleSignOut() {
+    await signOut();
+    setIsMenuOpen(false);
+    router.push("/");
+  }
+
   return (
-    <nav className="bg-background/85 sticky top-0 z-50 border-b border-border backdrop-blur-xl">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="group flex items-center gap-2.5">
-            <div className="bg-primary flex h-8 w-8 items-center justify-center rounded-none transition-transform group-hover:scale-105">
-              <Zap className="h-4 w-4 text-primary-foreground" />
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-foreground text-base font-bold tracking-tight">
-                SiLamar
-              </span>
-              <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-1.5 py-0.5 text-xs font-bold tracking-widest uppercase">
-                OPEN ACCESS
-              </span>
-            </div>
+    <header
+      className="bg-background sticky top-0 z-40 border-b"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isMenuOpen) {
+          setIsMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <nav
+        aria-label="Navigasi utama"
+        className="mx-auto max-w-312 px-4 sm:px-6"
+      >
+        <div className="grid h-[4.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-1.5 md:grid-cols-[1fr_auto_1fr]">
+          <Link
+            href="/"
+            className="flex w-fit items-center gap-1.5 rounded-md sm:gap-2.5 md:col-start-2 md:row-start-1"
+          >
+            <span className="bg-primary text-primary-foreground grid size-8 place-items-center rounded-lg">
+              <Zap className="size-4" aria-hidden="true" />
+            </span>
+            <span className="ts-title text-xl sm:text-2xl">SiLamar</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-5 md:col-start-1 md:row-start-1 md:flex lg:gap-7">
             {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-muted-foreground hover:text-foreground text-xs font-semibold tracking-wider uppercase transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* CTA */}
-          <div className="hidden items-center gap-3 md:flex">
-            {session ? (
-              <>
+              <li key={link.href}>
                 <Link
-                  href="/dashboard"
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none px-4 py-2 text-xs font-bold tracking-wider uppercase transition-all"
+                  href={link.href}
+                  className="text-muted-foreground hover:text-foreground rounded-sm text-sm font-medium lg:text-base"
                 >
-                  Buka Dashboard →
+                  {link.label}
                 </Link>
-                <button
-                  onClick={() => signOut().then(() => router.push("/"))}
-                  className="text-muted-foreground hover:text-foreground text-xs font-medium transition-colors"
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center justify-end gap-2 sm:gap-3">
+            <div className="hidden md:block">
+              {session ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="px-3 text-sm"
+                  onClick={handleSignOut}
                 >
                   Keluar
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  className="border border-border text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-none px-3.5 py-1.5 text-xs font-semibold transition-colors"
-                >
-                  Masuk
-                </Link>
-                <Link
-                  href="/register"
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none px-4 py-2 text-xs font-bold tracking-wider uppercase transition-all"
-                >
-                  Mulai Gratis
-                </Link>
-              </>
-            )}
+                </Button>
+              ) : (
+                <Button asChild variant="ghost" className="px-3 text-sm">
+                  <Link href="/login">Masuk</Link>
+                </Button>
+              )}
+            </div>
+            <Button asChild className="ts-button h-10 px-3 text-sm sm:px-4">
+              <Link href={session ? "/dashboard" : "/register"}>
+                {session ? "Dashboard" : "Daftar"}
+              </Link>
+            </Button>
+            <Button
+              ref={menuButton}
+              type="button"
+              size="icon"
+              variant="ghost"
+              className="size-10 md:hidden"
+              aria-expanded={isMenuOpen}
+              aria-controls="marketing-mobile-menu"
+              aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? (
+                <X aria-hidden="true" />
+              ) : (
+                <Menu aria-hidden="true" />
+              )}
+            </Button>
           </div>
-
-          {/* Mobile toggle */}
-          <button
-            className="text-muted-foreground hover:bg-muted rounded-none p-2 hover:text-foreground md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
-          </button>
         </div>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="border-t border-border py-4 md:hidden">
-            <div className="flex flex-col gap-3">
-              {navLinks.map((link) => (
+        <div
+          id="marketing-mobile-menu"
+          hidden={!isMenuOpen}
+          className="border-t pt-2 pb-3 md:hidden"
+        >
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.href}>
                 <Link
-                  key={link.href}
                   href={link.href}
-                  className="text-muted-foreground hover:text-foreground text-xs font-semibold uppercase tracking-wider"
+                  className="hover:bg-secondary block rounded-lg px-3 py-2"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.label}
                 </Link>
-              ))}
-              <hr className="border-border" />
-              {session ? (
-                <Link
-                  href="/dashboard"
-                  className="bg-primary text-primary-foreground rounded-none px-4 py-2 text-center text-xs font-bold uppercase tracking-wider"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Buka Dashboard
-                </Link>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="border border-border text-center text-xs font-semibold py-2 rounded-none"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Masuk
-                  </Link>
-                  <Link
-                    href="/register"
-                    className="bg-primary text-primary-foreground text-center text-xs font-bold uppercase tracking-wider py-2 rounded-none"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Daftar Gratis
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+              </li>
+            ))}
+          </ul>
+          {session ? (
+            <button
+              type="button"
+              className="hover:bg-secondary w-full rounded-lg px-3 py-2 text-left"
+              onClick={handleSignOut}
+            >
+              Keluar
+            </button>
+          ) : (
+            <Link
+              href="/login"
+              className="hover:bg-secondary block rounded-lg px-3 py-2"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Masuk
+            </Link>
+          )}
+        </div>
+      </nav>
+    </header>
   );
 }

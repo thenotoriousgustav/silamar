@@ -11,7 +11,7 @@ const PdfPreview = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex h-full items-center justify-center">
-        <div className="bg-muted h-[600px] w-[420px] animate-pulse rounded-lg" />
+        <div className="bg-muted h-full w-full motion-safe:animate-pulse" />
       </div>
     ),
   },
@@ -19,13 +19,14 @@ const PdfPreview = dynamic(
 
 interface ResumePreviewProps {
   content: ResumeContent;
+  firstPageOnly?: boolean;
 }
 
-export function ResumePreview({ content }: ResumePreviewProps) {
+export function ResumePreview({ content, firstPageOnly }: ResumePreviewProps) {
   return (
     <div className="h-full w-full">
       <ChunkErrorBoundary>
-        <PdfPreview content={content} />
+        <PdfPreview content={content} firstPageOnly={firstPageOnly} />
       </ChunkErrorBoundary>
     </div>
   );

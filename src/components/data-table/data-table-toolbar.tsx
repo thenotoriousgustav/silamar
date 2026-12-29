@@ -49,7 +49,7 @@ export function DataTableToolbar<TData>({
         ))}
         {isFiltered && (
           <Button
-            aria-label="Reset filters"
+            aria-label="Atur ulang filter"
             variant="outline"
             size="sm"
             className="border-dashed"
@@ -84,6 +84,7 @@ function DataTableToolbarFilter<TData>({
         case "text":
           return (
             <Input
+              aria-label={columnMeta.label ?? column.id}
               placeholder={columnMeta.placeholder ?? columnMeta.label}
               value={(column.getFilterValue() as string) ?? ""}
               onChange={(event) => column.setFilterValue(event.target.value)}
@@ -97,6 +98,7 @@ function DataTableToolbarFilter<TData>({
               <Input
                 type="number"
                 inputMode="numeric"
+                aria-label={columnMeta.label ?? column.id}
                 placeholder={columnMeta.placeholder ?? columnMeta.label}
                 value={(column.getFilterValue() as string) ?? ""}
                 onChange={(event) => column.setFilterValue(event.target.value)}

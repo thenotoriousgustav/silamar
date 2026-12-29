@@ -98,7 +98,7 @@ export function JobFitLanding({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <History className="text-muted-foreground h-3.5 w-3.5" />
-                <h3 className="text-[11px] font-bold tracking-wider uppercase">
+                <h3 className="text-[11px] font-bold tracking-wider ">
                   Riwayat Analisis
                 </h3>
               </div>
@@ -167,7 +167,7 @@ export function JobFitLanding({
 
           {/* Resume picker */}
           <div className="space-y-1.5">
-            <Label className="text-[11px] font-bold tracking-wider uppercase">
+            <Label className="text-[11px] font-bold tracking-wider ">
               1. Pilih Resume
             </Label>
             <Select
@@ -207,7 +207,7 @@ export function JobFitLanding({
 
           {/* Job source picker */}
           <div className="space-y-1.5">
-            <Label className="text-[11px] font-bold tracking-wider uppercase">
+            <Label className="text-[11px] font-bold tracking-wider ">
               2. Sumber Pekerjaan
             </Label>
             <div className="flex gap-2">
@@ -256,7 +256,7 @@ export function JobFitLanding({
           {/* Tracker job select */}
           {form.jobSource === "tracker" && (
             <div className="space-y-1.5">
-              <Label className="text-[11px] font-bold tracking-wider uppercase">
+              <Label className="text-[11px] font-bold tracking-wider ">
                 3. Pilih Lowongan
               </Label>
               <Select
@@ -312,7 +312,7 @@ export function JobFitLanding({
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label className="text-[11px] font-bold tracking-wider uppercase">
+                  <Label className="text-[11px] font-bold tracking-wider ">
                     Posisi
                   </Label>
                   <Input
@@ -322,7 +322,7 @@ export function JobFitLanding({
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-[11px] font-bold tracking-wider uppercase">
+                  <Label className="text-[11px] font-bold tracking-wider ">
                     Perusahaan
                   </Label>
                   <Input
@@ -333,7 +333,7 @@ export function JobFitLanding({
                 </div>
               </div>
               <div className="space-y-1.5">
-                <Label className="text-[11px] font-bold tracking-wider uppercase">
+                <Label className="text-[11px] font-bold tracking-wider ">
                   Deskripsi Pekerjaan
                 </Label>
                 <Textarea
@@ -352,7 +352,7 @@ export function JobFitLanding({
 
           {/* What we evaluate */}
           <div className="space-y-2 border-t pt-4">
-            <h3 className="text-[10px] font-bold tracking-wider uppercase">
+            <h3 className="text-[10px] font-bold tracking-wider ">
               Yang dievaluasi:
             </h3>
             <ul className="text-muted-foreground space-y-1 text-[11px]">

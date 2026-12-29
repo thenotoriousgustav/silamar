@@ -17,7 +17,7 @@ export function JobFitKeywords({ data }: JobFitKeywordsProps) {
   return (
     <div className="border-border space-y-4 border p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-bold tracking-wider uppercase">
+        <h3 className="text-xs font-bold tracking-wider ">
           🔑 Kecocokan Keyword
         </h3>
         <span className={`text-sm font-bold ${scoreColor}`}>{data.score}%</span>
@@ -25,7 +25,7 @@ export function JobFitKeywords({ data }: JobFitKeywordsProps) {
 
       {data.matched.length > 0 && (
         <div className="space-y-1.5">
-          <h4 className="text-[10px] font-bold tracking-wider text-emerald-600 uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider text-emerald-600 ">
             ✓ Cocok ({data.matched.length})
           </h4>
           <div className="flex flex-wrap gap-1">
@@ -46,7 +46,7 @@ export function JobFitKeywords({ data }: JobFitKeywordsProps) {
 
       {data.missingCritical.length > 0 && (
         <div className="space-y-1.5">
-          <h4 className="text-[10px] font-bold tracking-wider text-red-600 uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider text-red-600 ">
             ✗ Hilang (Kritis)
           </h4>
           <div className="flex flex-wrap gap-1">
@@ -64,7 +64,7 @@ export function JobFitKeywords({ data }: JobFitKeywordsProps) {
 
       {data.missingNiceToHave.length > 0 && (
         <div className="space-y-1.5">
-          <h4 className="text-[10px] font-bold tracking-wider text-amber-600 uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider text-amber-600 ">
             ◌ Hilang (Nice to Have)
           </h4>
           <div className="flex flex-wrap gap-1">

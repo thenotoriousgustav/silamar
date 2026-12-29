@@ -13,7 +13,7 @@ interface FormFieldLabelProps {
  */
 export function FormFieldLabel({ icon, children }: FormFieldLabelProps) {
   return (
-    <Label className="text-muted-foreground flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
+    <Label className="text-muted-foreground flex items-center gap-2 text-xs font-semibold tracking-wider ">
       {icon}
       {children}
     </Label>

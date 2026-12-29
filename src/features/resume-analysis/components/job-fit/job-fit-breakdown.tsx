@@ -83,7 +83,7 @@ export function JobFitBreakdown({ data }: JobFitBreakdownProps) {
               }`}
             />
             <div>
-              <h4 className="text-[11px] font-bold tracking-wider uppercase">
+              <h4 className="text-[11px] font-bold tracking-wider ">
                 Domain / Bidang
               </h4>
               <div className="mt-1 flex items-center gap-2 text-[11px]">
@@ -119,7 +119,7 @@ export function JobFitBreakdown({ data }: JobFitBreakdownProps) {
           <div className="flex items-start gap-2">
             <Users className="text-primary mt-0.5 h-4 w-4 shrink-0" />
             <div>
-              <h4 className="text-[11px] font-bold tracking-wider uppercase">
+              <h4 className="text-[11px] font-bold tracking-wider ">
                 Senioritas / Role
               </h4>
               <div className="mt-1 flex flex-wrap items-center gap-1.5">
@@ -154,7 +154,7 @@ export function JobFitBreakdown({ data }: JobFitBreakdownProps) {
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-2">
             <Briefcase className="text-primary mt-0.5 h-4 w-4 shrink-0" />
-            <h4 className="text-[11px] font-bold tracking-wider uppercase">
+            <h4 className="text-[11px] font-bold tracking-wider ">
               Relevansi Pengalaman
             </h4>
           </div>

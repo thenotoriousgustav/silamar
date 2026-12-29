@@ -55,7 +55,7 @@ export function RoastResultDisplay({
           <div className="bg-muted/50 border-border flex items-center gap-2 border px-3 py-1.5">
             <span className="text-base">{meta.emoji}</span>
             <span
-              className={`text-xs font-bold tracking-wider uppercase ${meta.color}`}
+              className={`text-xs font-bold tracking-wider  ${meta.color}`}
             >
               Mode {meta.label}
             </span>
@@ -89,7 +89,7 @@ export function RoastResultDisplay({
           <Flame className="h-32 w-32 text-red-500" />
         </div>
         <div className="relative space-y-3">
-          <p className="text-muted-foreground text-[10px] font-bold tracking-wider uppercase">
+          <p className="text-muted-foreground text-[10px] font-bold tracking-wider ">
             Skor Kebrutalan
           </p>
           <div className="flex items-end gap-3">
@@ -106,7 +106,7 @@ export function RoastResultDisplay({
 
       {/* Opening Roast */}
       <div className="border-l-destructive bg-muted/30 border border-l-4 p-5">
-        <p className="text-muted-foreground mb-2 flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+        <p className="text-muted-foreground mb-2 flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
           <Zap className="h-3 w-3" />
           Opening Statement
         </p>
@@ -117,7 +117,7 @@ export function RoastResultDisplay({
 
       {/* Brutal Summary */}
       <div className="border-border space-y-3 border p-5">
-        <p className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+        <p className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
           <Skull className="h-3 w-3" />
           Ringkasan Brutal
         </p>
@@ -126,7 +126,7 @@ export function RoastResultDisplay({
 
       {/* Section Roasts */}
       <div className="space-y-3">
-        <h2 className="text-xs font-bold tracking-wider uppercase">
+        <h2 className="text-xs font-bold tracking-wider ">
           🎯 Roast Per Section
         </h2>
         <div className="space-y-2">
@@ -136,7 +136,7 @@ export function RoastResultDisplay({
               className="border-border group hover:border-destructive/40 hover:bg-destructive/5 border p-4 transition-colors"
             >
               <div className="mb-1.5 flex items-center gap-2">
-                <span className="bg-destructive/10 text-destructive px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase">
+                <span className="bg-destructive/10 text-destructive px-2 py-0.5 text-[10px] font-bold tracking-wider ">
                   {sr.section}
                 </span>
               </div>
@@ -148,7 +148,7 @@ export function RoastResultDisplay({
 
       {/* Unique Problems */}
       <div className="border-border border-l-4 border-l-amber-500 bg-amber-500/5 p-5">
-        <h2 className="mb-3 flex items-center gap-1.5 text-xs font-bold tracking-wider text-amber-600 uppercase">
+        <h2 className="mb-3 flex items-center gap-1.5 text-xs font-bold tracking-wider text-amber-600 ">
           <Flame className="h-3 w-3" />
           Masalah Unik yang Terdeteksi
         </h2>
@@ -164,7 +164,7 @@ export function RoastResultDisplay({
 
       {/* Silver Lining */}
       <div className="border-border border-l-4 border-l-emerald-500 bg-emerald-500/5 p-5">
-        <p className="text-muted-foreground mb-2 flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+        <p className="text-muted-foreground mb-2 flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
           <Sparkles className="h-3 w-3 text-emerald-500" />
           Sisi Positif (Iya, Ada Kok)
         </p>

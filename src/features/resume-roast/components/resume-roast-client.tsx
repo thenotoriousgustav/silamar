@@ -183,7 +183,7 @@ export function ResumeRoastClient() {
       {/* Resume picker */}
       <div className="border-border space-y-5 border p-6">
         <div className="space-y-2">
-          <Label className="text-xs font-bold tracking-wider uppercase">
+          <Label className="text-xs font-bold tracking-wider ">
             Pilih Resume Korban
           </Label>
           {isLoadingResumes ? (
@@ -221,7 +221,7 @@ export function ResumeRoastClient() {
 
         {/* Intensity picker */}
         <div className="space-y-2">
-          <Label className="text-xs font-bold tracking-wider uppercase">
+          <Label className="text-xs font-bold tracking-wider ">
             Level Kebrutalan
           </Label>
           <div className="grid grid-cols-3 gap-2">

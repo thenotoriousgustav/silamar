@@ -28,7 +28,7 @@ export function SectionScores({ data }: SectionScoresProps) {
 
   return (
     <div className="border-border space-y-4 border p-5">
-      <h3 className="text-xs font-bold tracking-wider uppercase">
+      <h3 className="text-xs font-bold tracking-wider ">
         📋 Skor per Section
       </h3>
 

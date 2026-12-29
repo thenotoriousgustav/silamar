@@ -97,7 +97,7 @@ export default function RootLayout({
       lang="id"
       className={cn(
         geist.variable,
-        "font-mono",
+        "font-sans",
         jetbrainsMono.variable,
         inter.variable,
         roboto.variable,
@@ -115,7 +115,7 @@ export default function RootLayout({
       >
         <NextThemesProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
@@ -130,9 +130,9 @@ export default function RootLayout({
             richColors
             toastOptions={{
               style: {
-                background: "oklch(16% 0.02 240)",
-                border: "1px solid oklch(25% 0.02 240)",
-                color: "oklch(97% 0.005 240)",
+                background: "var(--popover)",
+                borderColor: "var(--border)",
+                color: "var(--popover-foreground)",
               },
             }}
           />

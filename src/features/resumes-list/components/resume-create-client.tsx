@@ -110,9 +110,9 @@ export function ResumeCreateClient() {
             setPendingCreationType("empty");
             setIsTemplateSelectOpen(true);
           }}
-          className="bg-muted/30 hover:border-primary/50 group hover:bg-muted/50 border-border flex flex-col items-center gap-6 rounded-none border p-12 text-center transition-all"
+          className="bg-muted/30 hover:border-primary/50 group hover:bg-muted/50 border-border flex flex-col items-center gap-6 rounded-xl border p-12 text-center transition-all"
         >
-          <div className="bg-primary/10 text-primary flex h-20 w-20 items-center justify-center rounded-none transition-transform group-hover:scale-110">
+          <div className="bg-primary/10 text-primary flex h-20 w-20 items-center justify-center rounded-xl transition-transform group-hover:scale-110">
             <PencilLine className="h-10 w-10" />
           </div>
           <div>
@@ -129,9 +129,9 @@ export function ResumeCreateClient() {
           onClick={() => {
             setIsImportOpen(true);
           }}
-          className="bg-primary/5 border-primary/20 hover:border-primary/50 group hover:bg-primary/10 flex flex-col items-center gap-6 rounded-none border p-12 text-center transition-all"
+          className="bg-primary/5 border-primary/20 hover:border-primary/50 group hover:bg-primary/10 flex flex-col items-center gap-6 rounded-xl border p-12 text-center transition-all"
         >
-          <div className="bg-primary flex h-20 w-20 items-center justify-center rounded-none text-white shadow-lg transition-transform group-hover:scale-110">
+          <div className="bg-primary flex h-20 w-20 items-center justify-center rounded-xl text-white shadow-lg transition-transform group-hover:scale-110">
             <Sparkles className="h-10 w-10" />
           </div>
           <div>

@@ -23,7 +23,7 @@ export function SettingsSection({
 }: SettingsSectionProps) {
   return (
     <section className="space-y-3">
-      <Label className="text-muted-foreground flex items-center gap-2 text-[10px] font-bold tracking-wider uppercase">
+      <Label className="text-muted-foreground flex items-center gap-2 text-[10px] font-bold tracking-wider ">
         {icon}
         {label}
       </Label>

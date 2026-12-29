@@ -120,7 +120,7 @@ export function PersonalInfoSection({
             {/* Name + Title */}
             <div className="min-w-0 flex-1 space-y-3">
               <div className="space-y-1.5">
-                <Label className="text-muted-foreground text-[10px] font-bold tracking-wider uppercase">
+                <Label className="text-muted-foreground text-[10px] font-bold tracking-wider ">
                   Nama Lengkap
                 </Label>
                 <Input
@@ -133,7 +133,7 @@ export function PersonalInfoSection({
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-muted-foreground text-[10px] font-bold tracking-wider uppercase">
+                <Label className="text-muted-foreground text-[10px] font-bold tracking-wider ">
                   Gelar / Posisi
                 </Label>
                 <Input
@@ -152,7 +152,7 @@ export function PersonalInfoSection({
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {/* Email */}
             <div className="space-y-1.5">
-              <Label className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+              <Label className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
                 <Mail className="h-3 w-3" /> Email
               </Label>
               <Input
@@ -166,7 +166,7 @@ export function PersonalInfoSection({
 
             {/* Phone */}
             <div className="space-y-1.5">
-              <Label className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+              <Label className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
                 <Phone className="h-3 w-3" /> Telepon
               </Label>
               <Input
@@ -179,7 +179,7 @@ export function PersonalInfoSection({
 
             {/* Location */}
             <div className="space-y-1.5">
-              <Label className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+              <Label className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
                 <MapPin className="h-3 w-3" /> Lokasi
               </Label>
               <Input
@@ -195,7 +195,7 @@ export function PersonalInfoSection({
             {/* LinkedIn */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+                <Label className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
                   <LinkIcon className="h-3 w-3" /> LinkedIn
                 </Label>
                 <button
@@ -249,7 +249,7 @@ export function PersonalInfoSection({
             {/* Website */}
             <div className="space-y-1.5 sm:col-span-2">
               <div className="flex items-center justify-between">
-                <Label className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+                <Label className="text-muted-foreground flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
                   <Globe className="h-3 w-3" /> Website / Portfolio
                 </Label>
                 <button
@@ -303,7 +303,7 @@ export function PersonalInfoSection({
 
           {/* Row 3: Professional Summary — Rich Text Editor */}
           <div className="space-y-2">
-            <Label className="text-muted-foreground text-[10px] font-bold tracking-wider uppercase">
+            <Label className="text-muted-foreground text-[10px] font-bold tracking-wider ">
               Ringkasan Profesional
             </Label>
             <Editor

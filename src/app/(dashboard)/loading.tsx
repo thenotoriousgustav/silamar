@@ -2,53 +2,28 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function DashboardLoading() {
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div>
-        <Skeleton className="h-8 w-48" />
-        <Skeleton className="mt-2 h-4 w-64" />
+    <div role="status" className="mx-auto max-w-6xl space-y-7">
+      <span className="sr-only">Memuat ruang kerja…</span>
+      <div
+        aria-hidden="true"
+        className="bg-secondary space-y-3 rounded-3xl p-5 sm:p-8"
+      >
+        <Skeleton className="bg-primary/10 h-9 w-44" />
+        <Skeleton className="bg-primary/10 h-4 w-full max-w-80" />
+        <Skeleton className="bg-primary/10 mt-5 h-6 w-52" />
       </div>
-
-      {/* Stats Cards */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="glass p-5">
-            <div className="mb-3 flex items-center justify-between">
-              <Skeleton className="h-8 w-8" />
-              <Skeleton className="h-4 w-12" />
-            </div>
-            <Skeleton className="h-8 w-12" />
-            <Skeleton className="mt-1 h-3 w-24" />
-          </div>
-        ))}
-      </div>
-
-      {/* Quick Actions */}
-      <div>
-        <Skeleton className="mb-4 h-5 w-24" />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="glass flex flex-col items-center gap-2 p-4">
-              <Skeleton className="h-10 w-10" />
-              <Skeleton className="h-3 w-16" />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Two Column Cards */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {Array.from({ length: 2 }).map((_, i) => (
-          <div key={i} className="glass p-6">
-            <div className="mb-4 flex items-center justify-between">
-              <Skeleton className="h-4 w-32" />
-              <Skeleton className="h-4 w-20" />
-            </div>
-            <div className="space-y-3">
-              {Array.from({ length: 4 }).map((_, j) => (
-                <Skeleton key={j} className="h-12 w-full" />
-              ))}
-            </div>
+      <div
+        aria-hidden="true"
+        className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]"
+      >
+        {[0, 1].map((panel) => (
+          <div
+            key={panel}
+            className="bg-card space-y-3 rounded-2xl border p-5 sm:p-6"
+          >
+            <Skeleton className="mb-4 h-5 w-36" />
+            <Skeleton className="h-8 w-full" />
+            <Skeleton className="h-8 w-full" />
           </div>
         ))}
       </div>

@@ -44,7 +44,7 @@ const templates: {
     id: "oxford",
     name: "Oxford",
     description:
-      "Gaya University of Oxford. Nama biru terpusat, section title uppercase bergaris bawah, info item dalam satu baris bold.",
+      "Gaya University of Oxford. Nama biru terpusat, section title  bergaris bawah, info item dalam satu baris bold.",
     previewClass: "bg-slate-50 border-slate-300",
   },
 ];
@@ -73,7 +73,7 @@ export function TemplateSelectionDialog({
           {templates.map((template) => (
             <div
               key={template.id}
-              className="group border-border hover:border-primary/50 relative flex flex-col rounded-none border transition-all hover:shadow-lg"
+              className="group border-border hover:border-primary/50 relative flex flex-col rounded-xl border transition-all hover:shadow-lg"
             >
               {/* Fake Preview */}
               <div

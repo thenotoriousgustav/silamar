@@ -215,7 +215,7 @@ export function CoverLetterForm({
                   </DialogHeader>
                   <div className="space-y-4 py-4">
                     <div className="space-y-2">
-                      <Label className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+                      <Label className="text-muted-foreground text-xs font-medium tracking-wider ">
                         Posisi yang Dilamar
                       </Label>
                       <Input
@@ -228,7 +228,7 @@ export function CoverLetterForm({
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+                      <Label className="text-muted-foreground text-xs font-medium tracking-wider ">
                         Nama Perusahaan
                       </Label>
                       <Input
@@ -241,7 +241,7 @@ export function CoverLetterForm({
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+                      <Label className="text-muted-foreground text-xs font-medium tracking-wider ">
                         Konten Resume
                       </Label>
                       <Textarea

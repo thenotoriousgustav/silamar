@@ -129,7 +129,7 @@ export function ProjectSection({
                               </span>
                             </div>
                             <div className="flex items-center gap-2">
-                              <div className="text-muted-foreground text-[10px] font-medium uppercase">
+                              <div className="text-muted-foreground text-[10px] font-medium ">
                                 {project.startDate || "Mulai"} —{" "}
                                 {project.endDate || "Selesai"}
                               </div>
@@ -153,7 +153,7 @@ export function ProjectSection({
                       <AccordionContent className="border-t border-dashed px-6 py-6">
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               Nama Projek
                             </Label>
                             <Input
@@ -167,7 +167,7 @@ export function ProjectSection({
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               Tautan Projek (Opsional)
                             </Label>
                             <Input
@@ -182,7 +182,7 @@ export function ProjectSection({
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               Bulan/Tahun Mulai
                             </Label>
                             <div className="relative">
@@ -245,7 +245,7 @@ export function ProjectSection({
                             </div>
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               Bulan/Tahun Selesai
                             </Label>
                             <div className="relative">
@@ -308,7 +308,7 @@ export function ProjectSection({
                             </div>
                           </div>
                           <div className="space-y-4 md:col-span-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               Deskripsi Projek
                             </Label>
                             <Editor

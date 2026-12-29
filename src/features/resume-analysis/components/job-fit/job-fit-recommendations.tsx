@@ -22,7 +22,7 @@ export function JobFitRecommendations({ data }: JobFitRecommendationsProps) {
 
   return (
     <div className="border-border space-y-3 border p-5">
-      <h3 className="text-xs font-bold tracking-wider uppercase">
+      <h3 className="text-xs font-bold tracking-wider ">
         📋 Rekomendasi Tindakan
       </h3>
 

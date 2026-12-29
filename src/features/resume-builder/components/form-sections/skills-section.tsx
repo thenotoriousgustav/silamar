@@ -96,7 +96,7 @@ function SortableSkillItem({
         <AccordionContent className="border-t border-dashed px-6 py-6">
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label className="text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
+              <Label className="text-muted-foreground text-[10px] font-bold tracking-widest ">
                 Nama Kategori
               </Label>
               <Input
@@ -112,7 +112,7 @@ function SortableSkillItem({
             </div>
 
             <div className="space-y-2">
-              <Label className="text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
+              <Label className="text-muted-foreground text-[10px] font-bold tracking-widest ">
                 Daftar Skill
               </Label>
               <TagsInput

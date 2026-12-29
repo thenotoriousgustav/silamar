@@ -150,7 +150,7 @@ export function ExperienceSection({
                               </div>
                             </div>
                             <div className="flex items-center gap-2">
-                              <div className="text-muted-foreground text-[10px] font-medium uppercase">
+                              <div className="text-muted-foreground text-[10px] font-medium ">
                                 {formatResumeDate(exp.startDate) ||
                                   (lang === "id" ? "Mulai" : "Start")}{" "}
                                 —{" "}
@@ -179,7 +179,7 @@ export function ExperienceSection({
                       <AccordionContent className="border-t border-dashed px-6 py-6">
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               {lang === "id" ? "Perusahaan" : "Company"}
                             </Label>
                             <Input
@@ -193,7 +193,7 @@ export function ExperienceSection({
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               {lang === "id" ? "Posisi" : "Position"}
                             </Label>
                             <Input
@@ -207,7 +207,7 @@ export function ExperienceSection({
                             />
                           </div>
                           <div className="space-y-2 md:col-span-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               {lang === "id"
                                 ? "Tipe Pekerjaan"
                                 : "Employment Type"}
@@ -228,7 +228,7 @@ export function ExperienceSection({
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               {lang === "id" ? "Tanggal Mulai" : "Start Date"}
                             </Label>
                             <div className="relative">
@@ -291,7 +291,7 @@ export function ExperienceSection({
                             </div>
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               {lang === "id" ? "Tanggal Selesai" : "End Date"}
                             </Label>
                             <div className="relative">
@@ -381,7 +381,7 @@ export function ExperienceSection({
                           </div>
 
                           <div className="space-y-4 md:col-span-2">
-                            <Label className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium tracking-wider ">
                               {lang === "id"
                                 ? "Deskripsi & Pencapaian"
                                 : "Key Responsibilities & Achievements"}

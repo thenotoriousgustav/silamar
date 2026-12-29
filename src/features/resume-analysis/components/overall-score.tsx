@@ -32,7 +32,7 @@ export function OverallScore({ data }: OverallScoreProps) {
     <div className="border-border space-y-4 border p-5">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-xs font-bold tracking-wider uppercase">
+          <h3 className="text-xs font-bold tracking-wider ">
             Skor Keseluruhan
           </h3>
           <p className="text-muted-foreground mt-0.5 text-[10px]">

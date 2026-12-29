@@ -84,11 +84,11 @@ export function JobFitVerdict({ data }: JobFitVerdictProps) {
             <span className={`px-2 py-0.5 text-[10px] font-bold ${cfg.pillBg}`}>
               {cfg.label}
             </span>
-            <span className="bg-muted text-muted-foreground px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase">
+            <span className="bg-muted text-muted-foreground px-1.5 py-0.5 text-[9px] font-bold tracking-wider ">
               Keyakinan: {data.verdict.confidence}
             </span>
             <span
-              className={`px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase ${
+              className={`px-1.5 py-0.5 text-[9px] font-bold tracking-wider  ${
                 data.verdict.shouldApply
                   ? "bg-emerald-500/10 text-emerald-600"
                   : "bg-red-500/10 text-red-600"
@@ -109,7 +109,7 @@ export function JobFitVerdict({ data }: JobFitVerdictProps) {
       {/* Score bar */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
-          <span className="text-muted-foreground text-[10px] font-bold tracking-wider uppercase">
+          <span className="text-muted-foreground text-[10px] font-bold tracking-wider ">
             Skor Kecocokan
           </span>
           <span

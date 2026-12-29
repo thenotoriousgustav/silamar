@@ -208,7 +208,7 @@ export function CustomSection({
                                         </span>
                                       </div>
                                       <div className="flex items-center gap-2">
-                                        <div className="text-muted-foreground text-[10px] font-medium uppercase">
+                                        <div className="text-muted-foreground text-[10px] font-medium ">
                                           {periodLabel}
                                         </div>
                                         <div
@@ -234,7 +234,7 @@ export function CustomSection({
                                 <AccordionContent className="border-t border-dashed px-6 py-6">
                                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                     <div className="space-y-2">
-                                      <Label className="text-muted-foreground text-xs font-medium uppercase">
+                                      <Label className="text-muted-foreground text-xs font-medium ">
                                         Judul / Nama
                                       </Label>
                                       <Input
@@ -251,7 +251,7 @@ export function CustomSection({
                                       />
                                     </div>
                                     <div className="space-y-2">
-                                      <Label className="text-muted-foreground text-xs font-medium uppercase">
+                                      <Label className="text-muted-foreground text-xs font-medium ">
                                         Subjudul (Opsional)
                                       </Label>
                                       <Input
@@ -269,7 +269,7 @@ export function CustomSection({
                                     </div>
 
                                     <div className="space-y-2">
-                                      <Label className="text-muted-foreground text-xs font-medium uppercase">
+                                      <Label className="text-muted-foreground text-xs font-medium ">
                                         Bulan/Tahun Mulai
                                       </Label>
                                       <div className="relative">
@@ -328,7 +328,7 @@ export function CustomSection({
                                     </div>
 
                                     <div className="space-y-2">
-                                      <Label className="text-muted-foreground text-xs font-medium uppercase">
+                                      <Label className="text-muted-foreground text-xs font-medium ">
                                         Bulan/Tahun Selesai
                                       </Label>
                                       <div className="relative">
@@ -417,7 +417,7 @@ export function CustomSection({
                                     </div>
 
                                     <div className="space-y-2 md:col-span-2">
-                                      <Label className="text-muted-foreground text-xs font-medium uppercase">
+                                      <Label className="text-muted-foreground text-xs font-medium ">
                                         Link (Opsional)
                                       </Label>
                                       <div className="relative">
@@ -438,7 +438,7 @@ export function CustomSection({
                                     </div>
 
                                     <div className="space-y-2 md:col-span-2">
-                                      <Label className="text-muted-foreground text-xs font-medium uppercase">
+                                      <Label className="text-muted-foreground text-xs font-medium ">
                                         Deskripsi Poin (Opsional)
                                       </Label>
                                       <Editor

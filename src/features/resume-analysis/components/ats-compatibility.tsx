@@ -24,7 +24,7 @@ export function ATSCompatibility({ data }: ATSCompatibilityProps) {
   return (
     <div className="border-border space-y-4 border p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-bold tracking-wider uppercase">
+        <h3 className="text-xs font-bold tracking-wider ">
           🤖 Kompatibilitas ATS
         </h3>
         <div className="flex items-center gap-2">

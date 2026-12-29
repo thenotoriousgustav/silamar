@@ -67,7 +67,7 @@ export function AppSidebar() {
       <SidebarHeader className="flex h-16 items-center justify-center">
         <div className="flex w-full items-center justify-between">
           <Link href="/dashboard" className="flex items-center gap-2">
-            <div className="bg-primary flex h-8 w-8 shrink-0 items-center justify-center">
+            <div className="bg-primary flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
               <Zap className="text-primary-foreground h-4 w-4" />
             </div>
             <span className="text-foreground text-base font-bold group-data-[collapsible=icon]:hidden">
@@ -84,7 +84,7 @@ export function AppSidebar() {
         <NavMain items={sidebarData.navMain} label="Utama" />
         <NavMain
           items={dynamicTrackers}
-          label="Trackers"
+          label="Lamaran"
           action={<CreateTrackerDialog />}
         />
         <NavMain items={sidebarData.navSecondary} label="Analisis" />
@@ -144,9 +144,11 @@ export function AppSidebar() {
                   </div>
                 </div>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem className="focus:bg-accent focus:text-accent-foreground cursor-pointer">
-                  <Settings className="mr-2 h-4 w-4" />
-                  <span>Pengaturan</span>
+                <DropdownMenuItem asChild className="cursor-pointer">
+                  <Link href="/settings">
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>Pengaturan</span>
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem

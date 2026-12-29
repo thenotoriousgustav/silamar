@@ -12,7 +12,7 @@ export function ResumeAnalysisResults({ result }: ResumeAnalysisResultsProps) {
   return (
     <>
       {/* ATS Score */}
-      <div className="glass rounded-none p-6">
+      <div className="glass p-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-sm font-semibold text-white">Skor ATS</h3>
           <span
@@ -21,9 +21,9 @@ export function ResumeAnalysisResults({ result }: ResumeAnalysisResultsProps) {
             {result.atsScore}%
           </span>
         </div>
-        <div className="bg-surface-700 mb-3 h-2 overflow-hidden rounded-none">
+        <div className="bg-surface-700 mb-3 h-2 overflow-hidden rounded-full">
           <div
-            className={`h-full rounded-none transition-all duration-1000 ${scoreBg(result.atsScore)}`}
+            className={`h-full rounded-full transition-all duration-1000 ${scoreBg(result.atsScore)}`}
             style={{ width: `${result.atsScore}%` }}
           />
         </div>
@@ -31,7 +31,7 @@ export function ResumeAnalysisResults({ result }: ResumeAnalysisResultsProps) {
       </div>
 
       {/* Section Scores */}
-      <div className="glass rounded-none p-6">
+      <div className="glass p-6">
         <h3 className="mb-4 text-sm font-semibold text-white">
           Skor per Seksi
         </h3>
@@ -41,9 +41,9 @@ export function ResumeAnalysisResults({ result }: ResumeAnalysisResultsProps) {
               <span className="text-surface-300 w-24 text-xs capitalize">
                 {section}
               </span>
-              <div className="bg-surface-700 h-1.5 flex-1 overflow-hidden rounded-none">
+              <div className="bg-surface-700 h-1.5 flex-1 overflow-hidden rounded-full">
                 <div
-                  className={`h-full rounded-none ${scoreBg(score)}`}
+                  className={`h-full rounded-full ${scoreBg(score)}`}
                   style={{ width: `${score}%` }}
                 />
               </div>
@@ -58,7 +58,7 @@ export function ResumeAnalysisResults({ result }: ResumeAnalysisResultsProps) {
       </div>
 
       {/* Strengths */}
-      <div className="glass rounded-none p-6">
+      <div className="glass p-6">
         <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
           <CheckCircle className="h-4 w-4 text-emerald-400" />
           Kekuatan
@@ -69,7 +69,7 @@ export function ResumeAnalysisResults({ result }: ResumeAnalysisResultsProps) {
               key={i}
               className="text-surface-300 flex items-start gap-2 text-sm"
             >
-              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-none bg-emerald-400" />
+              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
               {s}
             </li>
           ))}
@@ -77,7 +77,7 @@ export function ResumeAnalysisResults({ result }: ResumeAnalysisResultsProps) {
       </div>
 
       {/* Improvements */}
-      <div className="glass rounded-none p-6">
+      <div className="glass p-6">
         <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-white">
           <AlertCircle className="h-4 w-4 text-amber-400" />
           Perlu Diperbaiki
@@ -88,7 +88,7 @@ export function ResumeAnalysisResults({ result }: ResumeAnalysisResultsProps) {
               key={i}
               className="text-surface-300 flex items-start gap-2 text-sm"
             >
-              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-none bg-amber-400" />
+              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
               {s}
             </li>
           ))}
@@ -96,7 +96,7 @@ export function ResumeAnalysisResults({ result }: ResumeAnalysisResultsProps) {
       </div>
 
       {/* Keywords */}
-      <div className="glass rounded-none p-6">
+      <div className="glass p-6">
         <h3 className="mb-3 text-sm font-semibold text-white">
           Keyword yang Disarankan
         </h3>
@@ -104,7 +104,7 @@ export function ResumeAnalysisResults({ result }: ResumeAnalysisResultsProps) {
           {result.keywordSuggestions.map((kw) => (
             <span
               key={kw}
-              className="bg-brand-500/10 text-brand-400 rounded-none px-3 py-1 text-xs font-medium"
+              className="bg-brand-500/10 text-brand-400 rounded-md px-3 py-1 text-xs font-medium"
             >
               {kw}
             </span>

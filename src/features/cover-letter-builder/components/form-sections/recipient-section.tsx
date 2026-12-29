@@ -43,7 +43,7 @@ export function RecipientSection({
           <div className="space-y-2">
             <Label
               htmlFor="cl-recipientName"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Nama Penerima
             </Label>
@@ -58,7 +58,7 @@ export function RecipientSection({
           <div className="space-y-2">
             <Label
               htmlFor="cl-department"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Departemen
             </Label>
@@ -73,7 +73,7 @@ export function RecipientSection({
           <div className="space-y-2">
             <Label
               htmlFor="cl-companyName"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Nama Perusahaan
             </Label>
@@ -88,7 +88,7 @@ export function RecipientSection({
           <div className="space-y-2">
             <Label
               htmlFor="cl-recipientAddress"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Alamat Perusahaan
             </Label>
@@ -105,7 +105,7 @@ export function RecipientSection({
           <div className="space-y-2 md:col-span-2">
             <Label
               htmlFor="cl-recipientCityAndPostal"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Kota & Kode Pos Perusahaan
             </Label>

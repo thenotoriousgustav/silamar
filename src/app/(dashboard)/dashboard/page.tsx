@@ -1,74 +1,51 @@
 import {
-  ArrowRight,
-  BarChart3,
-  Brain,
-  Briefcase,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  ClipboardCheck,
   FileText,
   Mail,
-  Plus,
-  Target,
-  TrendingUp,
-  Zap,
+  ScanText,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Button } from "@/components/ui/button";
 import { getDashboardData } from "@/features/dashboard";
+import {
+  JOB_STATUS_LABELS,
+  type JobStatus,
+  STATUS_BADGE,
+} from "@/features/job-tracker";
 import { getSessionUser } from "@/lib/auth/session";
 import { formatRelativeTime } from "@/lib/utils/format";
 
 export const metadata: Metadata = {
   title: "Dashboard",
-  description: "Kelola resume, cover letter, dan lamaran kerja kamu",
+  description: "Kelola CV, surat lamaran, dan lamaran kerja kamu",
 };
 
 const quickActions = [
+  { href: "/resume-analysis", icon: ScanText, label: "Analisis CV" },
   {
-    href: "/documents/resumes",
-    icon: FileText,
-    label: "Buat Resume",
-    color: "primary",
-  },
-  {
-    href: "/resume-analysis",
-    icon: BarChart3,
-    label: "Analisis Resume",
-    color: "purple",
+    href: "/job-fit-analysis",
+    icon: ClipboardCheck,
+    label: "Cek kecocokan lowongan",
   },
   {
     href: "/documents/cover-letter",
     icon: Mail,
-    label: "Cover Letter",
-    color: "blue",
+    label: "Kelola surat lamaran",
   },
-  {
-    href: "/job-tracker",
-    icon: Briefcase,
-    label: "Tambah Lamaran",
-    color: "emerald",
-  },
-  { href: "/skill-gap", icon: Target, label: "Skill Gap", color: "amber" },
-  {
-    href: "/mock-interview",
-    icon: Brain,
-    label: "Mock Interview",
-    color: "rose",
-  },
+  { href: "/mock-resume", icon: FileText, label: "Ulas CV" },
 ];
 
-const statusColors: Record<string, string> = {
-  dilamar: "bg-blue-500/20 text-blue-400",
-  interview: "bg-amber-500/20 text-amber-400",
-  penawaran: "bg-emerald-500/20 text-emerald-400",
-  ditolak: "bg-red-500/20 text-red-400",
-};
-
-const statusLabels: Record<string, string> = {
-  dilamar: "Dilamar",
-  interview: "Interview",
-  penawaran: "Penawaran",
-  ditolak: "Ditolak",
+const activityLabels: Record<string, string> = {
+  resume_analyze: "Analisis CV",
+  resume_analyze_jd: "Cek kecocokan lowongan",
+  cover_letter: "Draf surat lamaran",
+  skill_gap: "Analisis kesenjangan keahlian",
+  mock_interview: "Latihan wawancara",
 };
 
 export default async function DashboardPage() {
@@ -78,212 +55,165 @@ export default async function DashboardPage() {
   const data = await getDashboardData();
   if (!data) notFound();
 
+  const firstName = user.name.trim().split(/\s+/)[0];
+
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div>
-        <h1 className="text-foreground text-2xl font-bold">
-          Halo, {user.name?.split(" ")[0]}! 👋
-        </h1>
-        <p className="text-muted-foreground mt-1 text-sm">
-          Semangat cari kerja hari ini!
-        </p>
-      </div>
-
-      {/* Stats Cards */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="glass p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <div className="bg-primary/20 p-2">
-              <FileText className="text-primary h-4 w-4" />
-            </div>
-            <Link
-              href="/documents/resumes"
-              className="text-muted-foreground hover:text-foreground text-xs"
+    <div className="mx-auto max-w-6xl space-y-7">
+      <section
+        aria-labelledby="dashboard-title"
+        className="bg-secondary rounded-3xl p-5 sm:p-8"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-5">
+          <div>
+            <h1
+              id="dashboard-title"
+              className="text-3xl font-semibold tracking-tight sm:text-4xl"
             >
-              Lihat →
+              {firstName ? `Halo, ${firstName}` : "Ruang kerja"}
+            </h1>
+            <p className="text-muted-foreground mt-2 text-sm sm:text-base">
+              Kelola dokumen dan lihat perkembangan lamaranmu.
+            </p>
+          </div>
+          <Button asChild className="h-10 px-4 text-sm">
+            <Link href="/documents/resumes">
+              <FileText aria-hidden="true" /> Kelola CV
             </Link>
-          </div>
-          <div className="text-foreground text-2xl font-bold">
-            {data.resumeCount}
-          </div>
-          <div className="text-muted-foreground text-xs">Resume dibuat</div>
+          </Button>
         </div>
+        <dl className="mt-6 flex flex-wrap gap-x-9 gap-y-3 border-t pt-4 sm:gap-x-12">
+          <div className="flex items-baseline gap-2">
+            <dt className="text-muted-foreground text-sm">CV tersimpan</dt>
+            <dd className="order-first text-2xl font-semibold tabular-nums">
+              {data.resumeCount}
+            </dd>
+          </div>
+          <div className="flex items-baseline gap-2">
+            <dt className="text-muted-foreground text-sm">Lamaran tercatat</dt>
+            <dd className="order-first text-2xl font-semibold tabular-nums">
+              {data.jobCount}
+            </dd>
+          </div>
+        </dl>
+      </section>
 
-        <div className="glass p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <div className="bg-emerald-500/20 p-2">
-              <Briefcase className="h-4 w-4 text-emerald-400" />
-            </div>
-            <Link
-              href="/job-tracker"
-              className="text-muted-foreground hover:text-foreground text-xs"
-            >
-              Lihat →
-            </Link>
-          </div>
-          <div className="text-foreground text-2xl font-bold">
-            {data.jobCount}
-          </div>
-          <div className="text-muted-foreground text-xs">Lamaran tertrack</div>
-        </div>
-
-        <div className="glass p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <div className="bg-primary/20 p-2">
-              <Zap className="text-primary h-4 w-4" />
-            </div>
-            <span className="text-primary text-xs font-medium">
-              Aktif
-            </span>
-          </div>
-          <div className="text-foreground text-2xl font-bold">
-            Unlimited
-          </div>
-          <div className="text-muted-foreground text-xs">
-            Akses Semua Fitur AI Gratis
-          </div>
-        </div>
-
-        <div className="glass p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <div className="bg-purple-500/20 p-2">
-              <TrendingUp className="h-4 w-4 text-purple-400" />
-            </div>
-          </div>
-          <div className="text-foreground text-2xl font-bold">
-            {data.recentActivity.length}
-          </div>
-          <div className="text-muted-foreground text-xs">
-            Fitur AI digunakan
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div>
-        <h2 className="text-foreground mb-4 text-base font-semibold">
-          Aksi Cepat
-        </h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {quickActions.map((action) => (
-            <Link
-              key={action.href}
-              href={action.href}
-              className="glass hover:border-primary/20 group flex flex-col items-center gap-2 p-4 text-center transition-all hover:scale-105"
-            >
-              <div className="bg-muted group-hover:bg-muted/80 p-2.5 transition-colors">
-                <action.icon className="text-muted-foreground group-hover:text-foreground h-5 w-5" />
-              </div>
-              <span className="text-muted-foreground group-hover:text-foreground text-xs font-medium">
-                {action.label}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Recent Job Applications */}
-        <div className="glass p-6">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-foreground text-sm font-semibold">
-              Lamaran Terbaru
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <section
+          aria-labelledby="recent-jobs"
+          className="bg-card rounded-2xl border p-5 sm:p-6"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="recent-jobs" className="text-lg font-semibold">
+              Lamaran terbaru
             </h2>
-            <Link
-              href="/job-tracker"
-              className="text-primary hover:text-primary/80 flex items-center gap-1 text-xs"
-            >
-              Lihat semua <ArrowRight className="h-3 w-3" />
-            </Link>
-          </div>
-
-          {data.recentJobs.length === 0 ? (
-            <div className="flex flex-col items-center py-8 text-center">
-              <Briefcase className="text-surface-400 mb-3 h-8 w-8" />
-              <p className="text-surface-300 text-sm">Belum ada lamaran.</p>
+            {data.recentJobs.length > 0 && (
               <Link
                 href="/job-tracker"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 mt-3 flex items-center gap-1 px-4 py-2 text-xs font-semibold"
+                className="text-primary rounded-sm text-sm font-medium underline-offset-4 hover:underline"
               >
-                <Plus className="h-3 w-3" />
-                Tambah Lamaran
+                Lihat semua lamaran
               </Link>
+            )}
+          </div>
+          {data.recentJobs.length === 0 ? (
+            <div className="bg-muted mt-4 rounded-xl p-4 sm:p-5">
+              <p className="text-muted-foreground text-sm">
+                Belum ada lamaran yang tercatat.
+              </p>
+              <Button
+                asChild
+                variant="outline"
+                className="mt-3 h-9 px-3 text-sm"
+              >
+                <Link href="/job-tracker">
+                  <BriefcaseBusiness aria-hidden="true" /> Buka pelacak lamaran
+                </Link>
+              </Button>
             </div>
           ) : (
-            <ul className="space-y-3">
+            <ul className="mt-2 divide-y">
               {data.recentJobs.map((job) => (
                 <li
                   key={job.id}
-                  className="bg-surface-800 flex items-center justify-between gap-3 p-3"
+                  className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3"
                 >
-                  <div className="min-w-0 flex-1">
-                    <div className="text-foreground truncate text-sm font-medium">
-                      {job.position}
-                    </div>
-                    <div className="text-muted-foreground truncate text-xs">
+                  <div className="min-w-0">
+                    <p className="font-medium break-words">{job.position}</p>
+                    <p className="text-muted-foreground text-sm break-words">
                       {job.company} · {formatRelativeTime(job.createdAt)}
-                    </div>
+                    </p>
                   </div>
                   <span
-                    className={`shrink-0 px-2.5 py-0.5 text-xs font-semibold ${statusColors[job.status] ?? ""}`}
+                    className={`rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_BADGE[job.status as JobStatus] ?? "bg-muted text-foreground"}`}
                   >
-                    {statusLabels[job.status] ?? job.status}
+                    {JOB_STATUS_LABELS[job.status as JobStatus] ?? job.status}
                   </span>
                 </li>
               ))}
             </ul>
           )}
-        </div>
+        </section>
 
-        {/* AI Activity Log */}
-        <div className="glass p-6">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-foreground text-sm font-semibold">
-              Aktivitas AI Terbaru
-            </h2>
-          </div>
-
-          {data.recentActivity.length === 0 ? (
-            <div className="flex flex-col items-center py-8 text-center">
-              <Brain className="text-surface-400 mb-3 h-8 w-8" />
-              <p className="text-surface-300 text-sm">
-                Belum menggunakan fitur AI.
-              </p>
-              <Link
-                href="/resume-analysis"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 mt-3 px-4 py-2 text-xs font-semibold"
-              >
-                Coba Analisis Resume
-              </Link>
-            </div>
-          ) : (
-            <ul className="space-y-3">
-              {data.recentActivity.map((log) => (
-                <li
-                  key={log.id}
-                  className="bg-surface-800 flex items-center gap-3 p-3"
+        <section
+          aria-labelledby="quick-actions"
+          className="bg-card rounded-2xl border p-5 sm:p-6"
+        >
+          <h2 id="quick-actions" className="text-lg font-semibold">
+            Aksi cepat
+          </h2>
+          <ul className="mt-2 space-y-1">
+            {quickActions.map((action) => (
+              <li key={action.href}>
+                <Link
+                  href={action.href}
+                  className="hover:bg-secondary flex min-h-10 items-center gap-2.5 rounded-lg px-2 text-sm font-medium"
                 >
-                  <div className="bg-primary/20 flex h-7 w-7 shrink-0 items-center justify-center">
-                    <Brain className="text-primary h-3.5 w-3.5" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-foreground truncate text-xs font-medium capitalize">
-                      {log.featureType.replace(/_/g, " ")}
-                    </div>
-                    <div className="text-muted-foreground text-xs">
-                      {formatRelativeTime(log.createdAt)}
-                    </div>
-                  </div>
-                  <span className="text-emerald-400 shrink-0 text-xs font-medium">
-                    Gratis
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+                  <action.icon
+                    className="text-primary size-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  {action.label}
+                  <ArrowUpRight
+                    className="text-muted-foreground ml-auto size-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
+
+      <section
+        aria-labelledby="recent-activity"
+        className="bg-card rounded-2xl border p-5 sm:p-6"
+      >
+        <h2 id="recent-activity" className="text-lg font-semibold">
+          Aktivitas AI terbaru
+        </h2>
+        {data.recentActivity.length === 0 ? (
+          <p className="text-muted-foreground mt-2 text-sm">
+            Hasil penggunaan fitur AI akan tercatat di sini.
+          </p>
+        ) : (
+          <ul className="mt-2 divide-y">
+            {data.recentActivity.map((log) => (
+              <li
+                key={log.id}
+                className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-3 text-sm"
+              >
+                <span className="font-medium">
+                  {activityLabels[log.featureType] ??
+                    log.featureType.replace(/_/g, " ")}
+                </span>
+                <span className="text-muted-foreground">
+                  {formatRelativeTime(log.createdAt)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

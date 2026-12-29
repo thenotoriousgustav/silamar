@@ -72,7 +72,7 @@ export function ResumePreviewDrawer({
 
           {/* Job Usages Detail */}
           <div className="border-b px-0 py-3">
-            <div className="text-muted-foreground mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider">
+            <div className="text-muted-foreground mb-2 flex items-center gap-1.5 text-[11px] font-semibold  tracking-wider">
               <Briefcase className="h-3.5 w-3.5" />
               Digunakan di {resume.jobUsages?.length || 0} lamaran
             </div>
@@ -81,7 +81,7 @@ export function ResumePreviewDrawer({
                 {resume.jobUsages.map((job) => (
                   <div
                     key={job.id}
-                    className="bg-muted border-border rounded-none border px-2.5 py-1 text-[11px]"
+                    className="bg-muted border-border rounded-md border px-2.5 py-1 text-[11px]"
                   >
                     <span className="font-semibold">{job.position}</span>
                     <span className="text-muted-foreground"> · {job.company}</span>

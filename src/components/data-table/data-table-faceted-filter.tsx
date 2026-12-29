@@ -76,11 +76,7 @@ export function DataTableFacetedFilter<TData, TValue>({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          size="sm"
-          className="border-dashed font-normal"
-        >
+        <Button variant="outline" size="sm" className="font-normal">
           {selectedValues?.size > 0 ? (
             <div
               role="button"
@@ -133,11 +129,17 @@ export function DataTableFacetedFilter<TData, TValue>({
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-50 p-0" align="start">
-        <Command>
-          <CommandInput placeholder={title} />
-          <CommandList className="max-h-full">
-            <CommandEmpty>No results found.</CommandEmpty>
+      <PopoverContent
+        className="w-52 overflow-hidden rounded-xl p-1.5 shadow-sm"
+        align="start"
+      >
+        <Command className="[&_[data-slot=input-group]]:bg-muted rounded-lg [&_[data-slot=command-input-wrapper]]:border-0 [&_[data-slot=input-group]]:rounded-md">
+          <CommandInput
+            aria-label={`Cari ${title ?? "pilihan"}`}
+            placeholder={`Cari ${title ?? "pilihan"}`}
+          />
+          <CommandList className="mt-1">
+            <CommandEmpty>Pilihan tidak ditemukan.</CommandEmpty>
             <CommandGroup className="max-h-75 scroll-py-1 overflow-x-hidden overflow-y-auto">
               {options.map((option) => {
                 const isSelected = selectedValues.has(option.value);
@@ -146,17 +148,17 @@ export function DataTableFacetedFilter<TData, TValue>({
                   <CommandItem
                     key={option.value}
                     onSelect={() => onItemSelect(option, isSelected)}
-                    className="flex items-center gap-2"
+                    className="data-selected:bg-secondary cursor-pointer rounded-md px-2 py-2 text-sm"
                   >
                     <div
                       className={cn(
-                        "border-primary flex size-4 items-center justify-center rounded-none border transition-all",
+                        "border-input grid size-4 shrink-0 place-items-center rounded-sm border",
                         isSelected
-                          ? "bg-primary text-primary-foreground"
-                          : "opacity-50 [&_svg]:invisible",
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "[&_svg]:invisible",
                       )}
                     >
-                      <Check className="size-3" />
+                      <Check className="size-3" aria-hidden="true" />
                     </div>
                     {option.icon && (
                       <option.icon className="text-muted-foreground size-4" />
@@ -177,9 +179,9 @@ export function DataTableFacetedFilter<TData, TValue>({
                 <CommandGroup>
                   <CommandItem
                     onSelect={() => onReset()}
-                    className="justify-center text-center"
+                    className="cursor-pointer justify-center rounded-md text-center"
                   >
-                    Clear filters
+                    Atur ulang filter
                   </CommandItem>
                 </CommandGroup>
               </>

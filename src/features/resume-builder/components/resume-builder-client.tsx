@@ -205,7 +205,7 @@ export function ResumeBuilderClient({
           placeholder="Judul Resume..."
         />
         {isDirty && (
-          <span className="text-primary bg-primary/10 hidden rounded-none px-2 py-0.5 text-[10px] font-bold tracking-widest uppercase sm:inline-block">
+          <span className="text-primary bg-primary/10 hidden rounded-none px-2 py-0.5 text-[10px] font-bold tracking-widest  sm:inline-block">
             Belum Simpan
           </span>
         )}

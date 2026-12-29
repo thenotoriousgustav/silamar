@@ -152,7 +152,7 @@ export function ItemsListSection({
                               </span>
                             </div>
                             <div className="flex items-center gap-2">
-                              <div className="text-muted-foreground text-[10px] font-medium uppercase">
+                              <div className="text-muted-foreground text-[10px] font-medium ">
                                 {item.date || "Tanggal"}
                               </div>
                               <div
@@ -174,7 +174,7 @@ export function ItemsListSection({
                       <AccordionContent className="border-t border-dashed px-6 py-6">
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               Judul / Nama
                             </Label>
                             <Input
@@ -188,7 +188,7 @@ export function ItemsListSection({
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               Penerbit / Institusi
                             </Label>
                             <Input
@@ -202,7 +202,7 @@ export function ItemsListSection({
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               Tanggal
                             </Label>
                             <div className="relative">
@@ -220,7 +220,7 @@ export function ItemsListSection({
                             </div>
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               Link (Opsional)
                             </Label>
                             <div className="relative">
@@ -238,7 +238,7 @@ export function ItemsListSection({
                             </div>
                           </div>
                           <div className="space-y-2 md:col-span-2">
-                            <Label className="text-muted-foreground text-xs font-medium uppercase">
+                            <Label className="text-muted-foreground text-xs font-medium ">
                               Deskripsi
                             </Label>
                             <Editor

@@ -43,7 +43,7 @@ export function PersonalInfoSection({
           <div className="space-y-2">
             <Label
               htmlFor="cl-fullName"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Nama Lengkap
             </Label>
@@ -58,7 +58,7 @@ export function PersonalInfoSection({
           <div className="space-y-2">
             <Label
               htmlFor="cl-email"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Email
             </Label>
@@ -74,7 +74,7 @@ export function PersonalInfoSection({
           <div className="space-y-2">
             <Label
               htmlFor="cl-phone"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Nomor Telepon
             </Label>
@@ -89,7 +89,7 @@ export function PersonalInfoSection({
           <div className="space-y-2">
             <Label
               htmlFor="cl-address"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Alamat
             </Label>
@@ -104,7 +104,7 @@ export function PersonalInfoSection({
           <div className="space-y-2 md:col-span-2">
             <Label
               htmlFor="cl-cityAndPostal"
-              className="text-muted-foreground text-xs font-medium tracking-wider uppercase"
+              className="text-muted-foreground text-xs font-medium tracking-wider "
             >
               Kota & Kode Pos
             </Label>

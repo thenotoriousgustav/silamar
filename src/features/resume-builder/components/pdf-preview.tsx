@@ -38,6 +38,7 @@ const DEBOUNCE_MS = 300;
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface PdfPreviewProps {
   content: ResumeContent;
+  firstPageOnly?: boolean;
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -56,8 +57,10 @@ interface SlotPagesProps {
   numPages: number;
   pageWidth: number;
   isActive: boolean;
+  firstPageOnly: boolean;
   onDocumentLoad: (data: { numPages: number }) => void;
   onPageRenderSuccess?: () => void;
+  onError: (error: Error) => void;
 }
 
 function SlotPages({
@@ -65,8 +68,10 @@ function SlotPages({
   numPages,
   pageWidth,
   isActive,
+  firstPageOnly,
   onDocumentLoad,
   onPageRenderSuccess,
+  onError,
 }: SlotPagesProps) {
   return (
     <Document
@@ -74,6 +79,7 @@ function SlotPages({
       loading={null}
       error={null}
       onLoadSuccess={onDocumentLoad}
+      onLoadError={onError}
     >
       <div className="flex flex-col" style={{ gap: 24 }}>
         {Array.from({ length: numPages }, (_, i) => (
@@ -81,8 +87,9 @@ function SlotPages({
             <Page
               pageNumber={i + 1}
               width={pageWidth}
-              renderTextLayer={isActive}
-              renderAnnotationLayer={isActive}
+              renderTextLayer={isActive && !firstPageOnly}
+              renderAnnotationLayer={isActive && !firstPageOnly}
+              onRenderError={onError}
               onRenderSuccess={!isActive ? onPageRenderSuccess : undefined}
               loading={null}
               error={null}
@@ -95,11 +102,16 @@ function SlotPages({
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
-export function PdfPreview({ content }: PdfPreviewProps) {
+export function PdfPreview({
+  content,
+  firstPageOnly = false,
+}: PdfPreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState(A4_W);
   const [zoom, setZoom] = useState(1);
-  const pageWidth = Math.min(containerWidth - 40, A4_W) * zoom;
+  const pageWidth =
+    Math.max(1, Math.min(containerWidth - (firstPageOnly ? 0 : 40), A4_W)) *
+    zoom;
 
   const debouncedContent = useDebouncedContent(content, DEBOUNCE_MS);
 
@@ -183,11 +195,12 @@ export function PdfPreview({ content }: PdfPreviewProps) {
   // ── Hidden slot: document loaded → know how many pages to wait for ────
   const handleHiddenDocumentLoad = useCallback(
     ({ numPages: n }: { numPages: number }) => {
-      hiddenTotalRef.current = n;
+      const pages = firstPageOnly ? 1 : n;
+      hiddenTotalRef.current = pages;
       hiddenRenderedRef.current = 0;
-      setHiddenNumPages(n);
+      setHiddenNumPages(pages);
     },
-    [],
+    [firstPageOnly],
   );
 
   // ── Hidden slot: each page rendered → swap when all done ─────────────
@@ -216,12 +229,18 @@ export function PdfPreview({ content }: PdfPreviewProps) {
   // ── Active slot: document loaded (first load only) ────────────────────
   const handleActiveDocumentLoad = useCallback(
     ({ numPages: n }: { numPages: number }) => {
-      setNumPages(n);
+      const pages = firstPageOnly ? 1 : n;
+      setNumPages(pages);
       // On first load the hidden slot IS the active slot, so also set hidden
-      hiddenTotalRef.current = n;
+      hiddenTotalRef.current = pages;
     },
-    [],
+    [firstPageOnly],
   );
+
+  function handlePreviewError(error: Error) {
+    setError(error.message);
+    setIsGenerating(false);
+  }
 
   // ── Container width observer ──────────────────────────────────────────
   useEffect(() => {
@@ -261,9 +280,13 @@ export function PdfPreview({ content }: PdfPreviewProps) {
   return (
     <div className="flex h-full w-full flex-col gap-4">
       {/* ── Toolbar ── */}
-      <div className="flex items-center justify-between px-2">
+      <div
+        className={
+          firstPageOnly ? "hidden" : "flex items-center justify-between px-2"
+        }
+      >
         <div className="flex items-center gap-2">
-          <h2 className="text-muted-foreground text-sm font-semibold tracking-wider uppercase">
+          <h2 className="text-muted-foreground text-sm font-semibold tracking-wider ">
             PDF Preview (Exact)
           </h2>
           {isGenerating && (
@@ -334,9 +357,17 @@ export function PdfPreview({ content }: PdfPreviewProps) {
       {/* ── Preview area ── */}
       <div
         ref={containerRef}
-        className="bg-muted/30 border-border/50 relative flex-1 overflow-auto border shadow-sm"
+        className={
+          firstPageOnly
+            ? "relative flex-1 overflow-hidden bg-white"
+            : "bg-muted/30 border-border/50 relative flex-1 overflow-auto border shadow-sm"
+        }
       >
-        {isFirstLoad && !isWaitingForFirst ? (
+        {error && !activeUrl ? (
+          <p className="text-destructive p-4 text-center text-sm">
+            {firstPageOnly ? "Pratinjau CV gagal dimuat." : error}
+          </p>
+        ) : isFirstLoad && !isWaitingForFirst ? (
           <div className="flex h-full items-center justify-center">
             <div className="flex flex-col items-center gap-3">
               <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
@@ -345,12 +376,14 @@ export function PdfPreview({ content }: PdfPreviewProps) {
               </p>
             </div>
           </div>
-        ) : error && !activeUrl ? (
-          <div className="flex h-full items-center justify-center">
-            <p className="text-destructive text-sm">{error}</p>
-          </div>
         ) : (
-          <div className="flex flex-col items-center px-5 py-10">
+          <div
+            className={
+              firstPageOnly
+                ? "flex flex-col"
+                : "flex flex-col items-center px-5 py-10"
+            }
+          >
             {/*
               Each slot is always mounted (so pdfjs keeps its canvas alive)
               but hidden via display:none when not active.
@@ -365,6 +398,7 @@ export function PdfPreview({ content }: PdfPreviewProps) {
                   url={slotA}
                   numPages={activeSlot === "A" ? numPages : hiddenNumPages}
                   pageWidth={pageWidth}
+                  firstPageOnly={firstPageOnly}
                   isActive={activeSlot === "A"}
                   onDocumentLoad={
                     activeSlot === "A"
@@ -372,6 +406,7 @@ export function PdfPreview({ content }: PdfPreviewProps) {
                       : handleHiddenDocumentLoad
                   }
                   onPageRenderSuccess={handleHiddenPageRender}
+                  onError={handlePreviewError}
                 />
               </div>
             )}
@@ -383,6 +418,7 @@ export function PdfPreview({ content }: PdfPreviewProps) {
                   url={slotB}
                   numPages={activeSlot === "B" ? numPages : hiddenNumPages}
                   pageWidth={pageWidth}
+                  firstPageOnly={firstPageOnly}
                   isActive={activeSlot === "B"}
                   onDocumentLoad={
                     activeSlot === "B"
@@ -390,6 +426,7 @@ export function PdfPreview({ content }: PdfPreviewProps) {
                       : handleHiddenDocumentLoad
                   }
                   onPageRenderSuccess={handleHiddenPageRender}
+                  onError={handlePreviewError}
                 />
               </div>
             )}

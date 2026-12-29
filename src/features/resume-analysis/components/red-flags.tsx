@@ -36,7 +36,7 @@ export function RedFlags({ data, onHighlight }: RedFlagsProps) {
   return (
     <div className="border-border space-y-4 border p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-bold tracking-wider uppercase">
+        <h3 className="text-xs font-bold tracking-wider ">
           🚩 Red Flags
         </h3>
         <span className="bg-red-500/10 px-2 py-0.5 text-[10px] font-bold text-red-600">

@@ -212,7 +212,7 @@ export function ResumeAnalyzerClient({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
-              <DropdownMenuLabel className="text-[10px] font-bold tracking-wider uppercase">
+              <DropdownMenuLabel className="text-[10px] font-bold tracking-wider ">
                 Pilih Hasil Analisis
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
@@ -322,7 +322,7 @@ export function ResumeAnalyzerClient({
                   {selectedResume.title}
                 </p>
                 {selectedResume.atsScore && (
-                  <p className="text-primary text-[10px] font-bold tracking-wider uppercase">
+                  <p className="text-primary text-[10px] font-bold tracking-wider ">
                     Skor ATS saat ini: {selectedResume.atsScore}%
                   </p>
                 )}
@@ -337,7 +337,7 @@ export function ResumeAnalyzerClient({
           )}
 
           <div className="space-y-3">
-            <h3 className="text-xs font-bold tracking-wider uppercase">
+            <h3 className="text-xs font-bold tracking-wider ">
               Yang akan dianalisis:
             </h3>
             <ul className="text-muted-foreground space-y-1.5 text-sm">
@@ -427,7 +427,7 @@ export function ResumeAnalyzerClient({
 
         {/* Competitive Insight */}
         <div className="border-border space-y-3 border p-5">
-          <h3 className="text-xs font-bold tracking-wider uppercase">
+          <h3 className="text-xs font-bold tracking-wider ">
             📊 Competitive Insight
           </h3>
           <p className="text-sm">
@@ -439,7 +439,7 @@ export function ResumeAnalyzerClient({
           </p>
           {result.competitiveInsight.topMissingElements.length > 0 && (
             <div>
-              <p className="text-muted-foreground mb-1.5 text-[10px] font-bold tracking-wider uppercase">
+              <p className="text-muted-foreground mb-1.5 text-[10px] font-bold tracking-wider ">
                 Elemen yang belum ada:
               </p>
               <div className="flex flex-wrap gap-1.5">

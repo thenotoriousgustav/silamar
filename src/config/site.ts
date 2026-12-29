@@ -3,7 +3,7 @@ import { env } from "@/config/env";
 export const siteConfig = {
   name: "SiLamar",
   description:
-    "Platform AI-powered untuk membantu fresh graduate Indonesia melamar kerja lebih cerdas. Buat CV ATS-friendly, analisis resume, dan track lamaran kerja kamu.",
+    "Buat CV, cek kecocokannya dengan lowongan, dan pantau lamaran kerja dalam satu tempat. SiLamar gratis untuk pencari kerja di Indonesia.",
   url: env.NEXT_PUBLIC_APP_URL,
   ogImage: "https://silamar.com/og.jpg",
   links: {

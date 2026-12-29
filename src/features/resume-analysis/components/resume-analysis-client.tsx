@@ -61,7 +61,7 @@ export function ResumeAnalysisClient() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Input Form */}
-        <div className="glass rounded-none p-6">
+        <div className="glass p-6">
           <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
             <FileText className="text-brand-400 h-4 w-4" />
             Tempel Konten Resume
@@ -73,7 +73,7 @@ export function ResumeAnalysisClient() {
                 id="textarea-resume-content"
                 rows={16}
                 placeholder="Tempel isi resume kamu di sini (nama, pengalaman, pendidikan, skill, dll)..."
-                className="bg-surface-800 placeholder-surface-300 focus:border-brand-500 focus:ring-brand-500/20 w-full resize-none rounded-none border border-white/10 px-4 py-3 font-mono text-sm text-white transition-all outline-none focus:ring-2"
+                className="bg-surface-800 placeholder-surface-300 focus:border-brand-500 focus:ring-brand-500/20 w-full resize-none rounded-md border border-white/10 px-4 py-3 font-mono text-sm text-white transition-all outline-none focus:ring-2"
               />
               {errors.resumeContent && (
                 <p className="mt-1 text-xs text-red-400">
@@ -85,7 +85,7 @@ export function ResumeAnalysisClient() {
               type="submit"
               id="btn-analyze-resume"
               disabled={mutation.isPending}
-              className="bg-brand-600 hover:bg-brand-500 hover:shadow-brand-600/30 flex w-full items-center justify-center gap-2 rounded-none py-3 text-sm font-bold text-white transition-all hover:shadow-lg disabled:opacity-50"
+              className="bg-brand-600 hover:bg-brand-500 hover:shadow-brand-600/30 flex w-full items-center justify-center gap-2 rounded-md py-3 text-sm font-bold text-white transition-all hover:shadow-lg disabled:opacity-50"
             >
               {mutation.isPending ? (
                 <>
@@ -105,7 +105,7 @@ export function ResumeAnalysisClient() {
         {/* Results */}
         <div className="space-y-4">
           {!result && !mutation.isPending && (
-            <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-white/10 py-20 text-center">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-white/10 py-20 text-center">
               <BarChart3 className="text-surface-400 mb-3 h-10 w-10" />
               <p className="text-surface-300 text-sm">
                 Hasil analisis akan muncul di sini
@@ -114,7 +114,7 @@ export function ResumeAnalysisClient() {
           )}
 
           {mutation.isPending && (
-            <div className="border-brand-500/30 bg-brand-500/5 flex flex-col items-center justify-center rounded-none border border-dashed py-20 text-center">
+            <div className="border-brand-500/30 bg-brand-500/5 flex flex-col items-center justify-center rounded-xl border border-dashed py-20 text-center">
               <Loader2 className="text-brand-400 mb-3 h-10 w-10 animate-spin" />
               <p className="text-brand-400 text-sm">
                 AI sedang menganalisis resume kamu...

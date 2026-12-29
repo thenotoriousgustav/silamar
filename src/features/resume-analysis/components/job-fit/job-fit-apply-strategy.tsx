@@ -59,7 +59,7 @@ export function JobFitApplyStrategy({
     <div className="border-border space-y-4 border p-5">
       <div className="flex items-center gap-2">
         <Sparkles className="text-primary h-3.5 w-3.5" />
-        <h3 className="text-xs font-bold tracking-wider uppercase">
+        <h3 className="text-xs font-bold tracking-wider ">
           Strategi Apply
         </h3>
       </div>
@@ -69,7 +69,7 @@ export function JobFitApplyStrategy({
         <div className="border-border/60 border p-3">
           <div className="flex items-center gap-1.5">
             <TrendingUp className="text-muted-foreground h-3 w-3" />
-            <span className="text-muted-foreground text-[9px] font-bold tracking-wider uppercase">
+            <span className="text-muted-foreground text-[9px] font-bold tracking-wider ">
               Peluang Interview
             </span>
           </div>
@@ -80,7 +80,7 @@ export function JobFitApplyStrategy({
           </span>
         </div>
         <div className="border-border/60 border p-3">
-          <span className="text-muted-foreground text-[9px] font-bold tracking-wider uppercase">
+          <span className="text-muted-foreground text-[9px] font-bold tracking-wider ">
             Penyesuaian Resume
           </span>
           <span
@@ -94,7 +94,7 @@ export function JobFitApplyStrategy({
       {/* Resume edits */}
       {data.resumeEdits.length > 0 && (
         <div className="space-y-1.5">
-          <h4 className="text-[10px] font-bold tracking-wider uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider ">
             Saran Edit Resume
           </h4>
           <ul className="space-y-1">
@@ -113,7 +113,7 @@ export function JobFitApplyStrategy({
       {/* Cover letter angle */}
       {shouldApply && data.coverLetterAngle && (
         <div className="space-y-1.5">
-          <h4 className="text-[10px] font-bold tracking-wider uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider ">
             Sudut Pandang Cover Letter
           </h4>
           <p className="border-primary/30 bg-primary/5 border-l-2 px-2.5 py-1.5 text-[11px] leading-relaxed">

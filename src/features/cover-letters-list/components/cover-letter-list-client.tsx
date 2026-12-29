@@ -129,7 +129,7 @@ export function CoverLetterListClient({
           {/* New cover letter card */}
           <button
             onClick={() => setIsCreateDialogOpen(true)}
-            className="hover:border-primary/30 hover:bg-muted/50 border-border flex flex-col items-center justify-center rounded-none border border-dashed p-6 text-center transition-all"
+            className="hover:border-primary/30 hover:bg-muted/50 border-border flex flex-col items-center justify-center rounded-xl border border-dashed p-6 text-center transition-all"
           >
             <div className="border-border mb-3 flex h-12 w-12 items-center justify-center border border-dashed">
               <Plus className="text-muted-foreground h-5 w-5" />
@@ -159,7 +159,7 @@ export function CoverLetterListClient({
       >
         <AlertDialogContent className="bg-background border-border">
           <AlertDialogHeader>
-            <div className="bg-destructive/10 mb-2 flex h-12 w-12 items-center justify-center rounded-none">
+            <div className="bg-destructive/10 mb-2 flex h-12 w-12 items-center justify-center rounded-xl">
               <AlertTriangle className="text-destructive h-6 w-6" />
             </div>
             <AlertDialogTitle className="text-xl font-bold">

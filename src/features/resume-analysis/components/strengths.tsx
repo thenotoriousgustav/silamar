@@ -11,7 +11,7 @@ export function Strengths({ data }: StrengthsProps) {
 
   return (
     <div className="border-border space-y-3 border p-5">
-      <h3 className="text-xs font-bold tracking-wider uppercase">
+      <h3 className="text-xs font-bold tracking-wider ">
         💪 Kekuatan Resume
       </h3>
       <ul className="space-y-2">

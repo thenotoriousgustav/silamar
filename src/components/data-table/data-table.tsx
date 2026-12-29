@@ -43,7 +43,7 @@ export function DataTable<TData>({
       {...props}
     >
       {children}
-      <div className="overflow-hidden rounded-none border">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -116,7 +116,7 @@ export function DataTable<TData>({
                       <ContextMenuTrigger asChild>
                         {rowContent}
                       </ContextMenuTrigger>
-                      <ContextMenuContent className="rounded-none">
+                      <ContextMenuContent className="rounded-xl">
                         {renderContextMenu(row.original)}
                       </ContextMenuContent>
                     </ContextMenu>
@@ -129,9 +129,11 @@ export function DataTable<TData>({
               <TableRow>
                 <TableCell
                   colSpan={table.getAllColumns().length}
-                  className="h-24 text-center"
+                  className="h-24"
                 >
-                  Data tidak ditemukan atau belum ada
+                  <p className="sticky left-0 w-fit max-w-[calc(100vw-4rem)] px-2 text-sm whitespace-normal text-muted-foreground sm:mx-auto sm:text-center">
+                    Belum ada hasil untuk ditampilkan.
+                  </p>
                 </TableCell>
               </TableRow>
             )}

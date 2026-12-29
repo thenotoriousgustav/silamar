@@ -35,7 +35,7 @@ export function JobFitSkills({ data }: JobFitSkillsProps) {
   return (
     <div className="border-border space-y-4 border p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-bold tracking-wider uppercase">
+        <h3 className="text-xs font-bold tracking-wider ">
           🎯 Analisis Skill
         </h3>
         <span className={`text-sm font-bold ${scoreColor}`}>{data.score}%</span>
@@ -44,7 +44,7 @@ export function JobFitSkills({ data }: JobFitSkillsProps) {
       {/* Matched */}
       {data.matched.length > 0 && (
         <section className="space-y-2">
-          <h4 className="text-[10px] font-bold tracking-wider text-emerald-600 uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider text-emerald-600 ">
             ✓ Skill Cocok ({data.matched.length})
           </h4>
           <ul className="space-y-1.5">
@@ -78,7 +78,7 @@ export function JobFitSkills({ data }: JobFitSkillsProps) {
       {/* Missing */}
       {data.missing.length > 0 && (
         <section className="space-y-2">
-          <h4 className="text-[10px] font-bold tracking-wider text-red-600 uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider text-red-600 ">
             ✗ Skill Belum Ada ({data.missing.length})
           </h4>
           <ul className="space-y-1.5">
@@ -110,7 +110,7 @@ export function JobFitSkills({ data }: JobFitSkillsProps) {
       {/* Transferable */}
       {data.transferable.length > 0 && (
         <section className="space-y-2">
-          <h4 className="text-[10px] font-bold tracking-wider text-amber-600 uppercase">
+          <h4 className="text-[10px] font-bold tracking-wider text-amber-600 ">
             ↪ Skill Transferable ({data.transferable.length})
           </h4>
           <ul className="space-y-1.5">
