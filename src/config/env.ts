@@ -12,13 +12,7 @@ const envSchema = z.object({
   // AI
   OPENAI_API_KEY: z.string().startsWith("sk-"),
 
-  // Payment
-  MIDTRANS_SERVER_KEY: z.string().min(1),
-  MIDTRANS_CLIENT_KEY: z.string().min(1),
-  MIDTRANS_IS_PRODUCTION: z.string().default("false"),
-
   // Storage
-  UPLOADTHING_TOKEN: z.string().min(1),
   CLOUDFLARE_R2_ACCOUNT_ID: z.string().min(1).optional(),
   CLOUDFLARE_R2_ACCESS_KEY_ID: z.string().min(1).optional(),
   CLOUDFLARE_R2_SECRET_ACCESS_KEY: z.string().min(1).optional(),

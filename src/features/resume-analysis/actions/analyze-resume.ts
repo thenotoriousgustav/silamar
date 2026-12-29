@@ -4,10 +4,9 @@ import { randomUUID } from "crypto";
 
 import { openai } from "@ai-sdk/openai";
 import { generateText, Output } from "ai";
-import { eq, sql } from "drizzle-orm";
 
 import { db } from "@/db";
-import { aiUsageLogs, users } from "@/db/schema";
+import { aiUsageLogs } from "@/db/schema";
 import { getSessionUser } from "@/lib/auth/session";
 import type { ActionResult } from "@/types/action-result";
 
@@ -17,7 +16,7 @@ import { buildResumeAnalyzePrompt } from "../utils/prompts";
 
 /**
  * Server action to analyze a resume for ATS compatibility.
- * Validates input, checks credits, calls AI, logs usage, and returns DTO.
+ * Validates input, calls AI, logs usage, and returns DTO.
  */
 export async function analyzeResume(
   input: unknown,

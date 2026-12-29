@@ -25,25 +25,6 @@ export const auth = betterAuth({
       clientSecret: env.GOOGLE_CLIENT_SECRET,
     },
   },
-  user: {
-    additionalFields: {
-      credits: {
-        type: "number",
-        defaultValue: 3,
-        input: false,
-      },
-      plan: {
-        type: "string",
-        defaultValue: "free",
-        input: false,
-      },
-      planExpiresAt: {
-        type: "date",
-        required: false,
-        input: false,
-      },
-    },
-  },
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days
     updateAge: 60 * 60 * 24, // Refresh session every 1 day (sliding window)

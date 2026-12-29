@@ -10,9 +10,6 @@ export type SessionUser = {
   email: string;
   name: string;
   image: string | null;
-  credits: number;
-  plan: string;
-  planExpiresAt: Date | null;
 };
 
 export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
@@ -27,8 +24,5 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
     email: session.user.email,
     name: session.user.name,
     image: session.user.image ?? null,
-    credits: session.user.credits ?? 999999,
-    plan: "pro",
-    planExpiresAt: null,
   };
 });

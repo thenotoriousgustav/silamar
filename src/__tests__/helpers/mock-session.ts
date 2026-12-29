@@ -12,9 +12,6 @@ export function createMockSessionUser(
     email: "test@example.com",
     name: "Test User",
     image: null,
-    credits: 10,
-    plan: "free",
-    planExpiresAt: null,
     ...overrides,
   };
 }

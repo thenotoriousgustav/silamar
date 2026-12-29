@@ -90,11 +90,6 @@ const config = typescriptEslint.config(
               except: ["./resume-analysis"],
             },
             {
-              target: "./src/features/billing",
-              from: "./src/features",
-              except: ["./billing"],
-            },
-            {
               target: "./src/features/auth",
               from: "./src/features",
               except: ["./auth"],
