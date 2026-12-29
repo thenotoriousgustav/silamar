@@ -68,6 +68,8 @@ export async function scrapeLinkedInJob(
     const url = `https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/${jobId}`;
 
     const response = await fetch(url, {
+      redirect: "error",
+      signal: AbortSignal.timeout(8000),
       headers: {
         "User-Agent":
           "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",

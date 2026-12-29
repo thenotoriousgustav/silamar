@@ -161,7 +161,7 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
         <Button
           variant="ghost"
           size="sm"
-          className="-ml-2 h-8 text-[10px] font-bold tracking-wider uppercase"
+          className="-ml-2 h-8 text-[10px] font-bold tracking-wider "
           onClick={() => setView("menu")}
         >
           <ChevronLeft className="mr-1 h-3 w-3" /> Kembali ke Menu
@@ -187,7 +187,7 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
             <div className="text-4xl font-black tracking-tighter">
               {analysisResult.matchScore}%
             </div>
-            <div className="text-[10px] font-bold tracking-widest uppercase">
+            <div className="text-[10px] font-bold tracking-widest ">
               Match Score
             </div>
           </div>
@@ -198,7 +198,7 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
-              <h4 className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+              <h4 className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
                 <CheckCircle2 className="h-3 w-3 text-green-500" /> Matched
               </h4>
               <div className="flex flex-wrap gap-1">
@@ -206,7 +206,7 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
                   <Badge
                     key={i}
                     variant="secondary"
-                    className="h-4 rounded-none border-green-500/10 bg-green-500/5 px-1.5 py-0 text-[9px] text-green-700"
+                    className="h-4 rounded-md border-green-500/10 bg-green-500/5 px-1.5 py-0 text-[9px] text-green-700"
                   >
                     {kw}
                   </Badge>
@@ -214,7 +214,7 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
               </div>
             </div>
             <div className="space-y-2">
-              <h4 className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+              <h4 className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
                 <XCircle className="h-3 w-3 text-red-500" /> Missing
               </h4>
               <div className="flex flex-wrap gap-1">
@@ -222,7 +222,7 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
                   <Badge
                     key={i}
                     variant="secondary"
-                    className="h-4 rounded-none border-red-500/10 bg-red-500/5 px-1.5 py-0 text-[9px] text-red-700"
+                    className="h-4 rounded-md border-red-500/10 bg-red-500/5 px-1.5 py-0 text-[9px] text-red-700"
                   >
                     {kw}
                   </Badge>
@@ -232,7 +232,7 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
           </div>
 
           <div className="space-y-2">
-            <h4 className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider uppercase">
+            <h4 className="flex items-center gap-1.5 text-[10px] font-bold tracking-wider ">
               <Lightbulb className="h-3 w-3 text-yellow-500" /> Rekomendasi
             </h4>
             <ul className="space-y-1.5">
@@ -271,9 +271,9 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
 
       <div className="grid gap-4">
         {/* Fitur 1: Analisa Kecocokan */}
-        <Card className="bg-muted/20 overflow-hidden rounded-none border-dashed">
+        <Card className="bg-muted/20 overflow-hidden rounded-2xl border-dashed">
           <CardHeader className="pb-3">
-            <div className="text-primary mb-1 flex items-center gap-2 text-[10px] font-bold tracking-wider uppercase">
+            <div className="text-primary mb-1 flex items-center gap-2 text-[10px] font-bold tracking-wider ">
               <FileSearch className="h-3.5 w-3.5" /> Analisa Kecocokan
             </div>
             <CardTitle className="text-base font-bold">
@@ -315,7 +315,7 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
 
             {analysisHistory.length > 0 && (
               <div className="mt-4 space-y-2">
-                <div className="text-muted-foreground flex items-center gap-2 text-[10px] font-bold tracking-wider uppercase">
+                <div className="text-muted-foreground flex items-center gap-2 text-[10px] font-bold tracking-wider ">
                   <History className="h-3 w-3" /> Riwayat Analisa
                 </div>
                 <div className="space-y-1.5">
@@ -374,9 +374,9 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
         </Card>
 
         {/* Fitur 2: Cover Letter */}
-        <Card className="bg-muted/20 overflow-hidden rounded-none border-dashed">
+        <Card className="bg-muted/20 overflow-hidden rounded-2xl border-dashed">
           <CardHeader className="pb-3">
-            <div className="text-primary mb-1 flex items-center gap-2 text-[10px] font-bold tracking-wider uppercase">
+            <div className="text-primary mb-1 flex items-center gap-2 text-[10px] font-bold tracking-wider ">
               <MessageSquareQuote className="h-3.5 w-3.5" /> Surat Lamaran
             </div>
             <CardTitle className="text-base font-bold">
@@ -407,9 +407,9 @@ export function JobAiAssistant({ job, selectedResume }: JobAiAssistantProps) {
         </Card>
 
         {/* Fitur 3: Interview (Coming Soon UI) */}
-        <Card className="bg-muted/20 rounded-none border-dashed">
+        <Card className="bg-muted/20 rounded-2xl border-dashed">
           <CardHeader className="pb-3">
-            <div className="text-primary mb-1 flex items-center gap-2 text-[10px] font-bold tracking-wider uppercase">
+            <div className="text-primary mb-1 flex items-center gap-2 text-[10px] font-bold tracking-wider ">
               <BrainCircuit className="h-3.5 w-3.5" /> Persiapan Interview
             </div>
             <CardTitle className="text-base font-bold">

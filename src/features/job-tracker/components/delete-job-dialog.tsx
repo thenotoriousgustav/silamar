@@ -28,7 +28,7 @@ export function DeleteJobDialog({
       open={!!job}
       onOpenChange={(open) => !open && onOpenChange(false)}
     >
-      <AlertDialogContent className="rounded-none">
+      <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="text-xl font-bold">
             Hapus Lamaran?
@@ -46,9 +46,9 @@ export function DeleteJobDialog({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className="rounded-none">Batal</AlertDialogCancel>
+          <AlertDialogCancel className="rounded-md">Batal</AlertDialogCancel>
           <AlertDialogAction
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90 rounded-none"
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90 rounded-md"
             onClick={() => job && onConfirm(job.id)}
           >
             Hapus

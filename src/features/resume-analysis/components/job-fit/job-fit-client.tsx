@@ -31,6 +31,7 @@ import {
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getJobsForSelectAction } from "@/features/cover-letters-list/actions/get-jobs-for-select";
 import { getUserResumesAction } from "@/features/job-tracker/actions";
+import { consumeJobExtensionDraft } from "@/lib/job-extension-draft";
 import type { ResumeContent } from "@/types/resume";
 
 import { getJobFitHistory } from "../../actions/get-job-fit-history";
@@ -97,6 +98,19 @@ export function JobFitClient({
   );
   const queryClient = useQueryClient();
   const { setTitle, setActions } = useHeaderDispatch();
+
+  useEffect(() => {
+    const draft = consumeJobExtensionDraft();
+    if (draft) {
+      setForm((previous) => ({
+        ...previous,
+        jobSource: "manual",
+        selectedJobId: "",
+        jobTitle: draft.title,
+        jobDescription: draft.description,
+      }));
+    }
+  }, []);
 
   // Fetch resumes
   const { data: userResumes = [], isLoading: isLoadingResumes } = useQuery({
@@ -319,7 +333,7 @@ export function JobFitClient({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-72">
-              <DropdownMenuLabel className="text-[10px] font-bold tracking-wider uppercase">
+              <DropdownMenuLabel className="text-[10px] font-bold tracking-wider">
                 Riwayat Analisis Kecocokan
               </DropdownMenuLabel>
               <DropdownMenuSeparator />

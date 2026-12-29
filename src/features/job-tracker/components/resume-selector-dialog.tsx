@@ -92,7 +92,7 @@ export function ResumeSelectorDialog({
                 <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <Input
                   placeholder="Cari resume..."
-                  className="bg-background/50 border-border/50 focus-visible:ring-primary/20 rounded-none pl-9"
+                  className="bg-background/50 border-border/50 focus-visible:ring-primary/20 rounded-md pl-9"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -102,7 +102,7 @@ export function ResumeSelectorDialog({
             <div className="custom-scrollbar flex-1 space-y-1 overflow-y-auto p-2">
               {filteredResumes.length === 0 ? (
                 <div className="flex h-40 flex-col items-center justify-center p-4 text-center">
-                  <div className="bg-muted mb-3 flex h-12 w-12 items-center justify-center rounded-none">
+                  <div className="bg-muted mb-3 flex h-12 w-12 items-center justify-center rounded-xl">
                     <FileText className="text-muted-foreground h-6 w-6" />
                   </div>
                   <p className="text-muted-foreground text-sm font-medium">
@@ -116,7 +116,7 @@ export function ResumeSelectorDialog({
                     onClick={() => setPreviewId(resume.id)}
                     onDoubleClick={() => handleSelect(resume.id)}
                     className={cn(
-                      "group relative w-full overflow-hidden rounded-none p-3 text-left transition-all duration-200",
+                      "group relative w-full overflow-hidden rounded-xl p-3 text-left transition-all duration-200",
                       previewId === resume.id
                         ? "bg-primary/10 border-primary/20 shadow-inner"
                         : "hover:bg-muted/50 border border-transparent",
@@ -137,13 +137,13 @@ export function ResumeSelectorDialog({
                         {resume.title}
                       </h4>
                       {resume.id === selectedId && (
-                        <div className="bg-primary rounded-none p-0.5 text-black">
+                        <div className="bg-primary rounded-full p-0.5 text-primary-foreground">
                           <Check className="h-3 w-3" />
                         </div>
                       )}
                     </div>
 
-                    <div className="text-muted-foreground flex items-center gap-3 text-[10px] font-medium tracking-wider uppercase">
+                    <div className="text-muted-foreground flex items-center gap-3 text-[10px] font-medium tracking-wider ">
                       <span className="flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
                         {format(new Date(resume.updatedAt), "d MMM yyyy", {
@@ -175,7 +175,7 @@ export function ResumeSelectorDialog({
                 href="/documents/resumes"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "xs" }),
-                  "hover:border-primary hover:text-primary h-8 w-full rounded-none border-dashed transition-all",
+                  "hover:border-primary hover:text-primary h-8 w-full rounded-md border-dashed transition-all",
                 )}
               >
                 <Plus className="mr-2 h-3 w-3" /> Buat Resume Baru
@@ -196,7 +196,7 @@ export function ResumeSelectorDialog({
                       <h3 className="text-sm leading-tight font-bold">
                         {selectedResume.title}
                       </h3>
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
+                      <p className="text-muted-foreground text-[10px] font-bold tracking-widest ">
                         Preview Mode
                       </p>
                     </div>
@@ -238,10 +238,10 @@ export function ResumeSelectorDialog({
               </div>
             ) : (
               <div className="flex flex-1 flex-col items-center justify-center p-12 text-center">
-                <div className="bg-muted/50 border-border mb-6 flex h-20 w-20 items-center justify-center rounded-none border border-dashed">
+                <div className="bg-muted/50 border-border mb-6 flex h-20 w-20 items-center justify-center rounded-xl border border-dashed">
                   <FileText className="text-muted-foreground/30 h-10 w-10" />
                 </div>
-                <h3 className="text-muted-foreground/50 text-lg font-bold tracking-widest uppercase">
+                <h3 className="text-muted-foreground/50 text-lg font-bold tracking-widest ">
                   Pratinjau Resume
                 </h3>
                 <p className="text-muted-foreground mt-2 max-w-xs text-sm">
@@ -257,13 +257,13 @@ export function ResumeSelectorDialog({
         <div className="border-border/50 bg-background flex gap-2 border-t p-4 md:hidden">
           <Button
             variant="outline"
-            className="h-11 flex-1 rounded-none font-bold"
+            className="h-11 flex-1 rounded-md font-bold"
             onClick={() => onOpenChange(false)}
           >
             Batal
           </Button>
           <Button
-            className="h-11 flex-1 rounded-none font-bold"
+            className="h-11 flex-1 rounded-md font-bold"
             disabled={!previewId}
             onClick={() => previewId && handleSelect(previewId)}
           >

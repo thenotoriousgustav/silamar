@@ -2,7 +2,7 @@ import { JobStatus, JobType } from "./types";
 
 export const JOB_STATUS_LABELS: Record<JobStatus, string> = {
   dilamar: "Dilamar",
-  interview: "Interview",
+  interview: "Wawancara",
   penawaran: "Penawaran",
   ditolak: "Ditolak",
 };
@@ -22,9 +22,9 @@ export const STATUS_COLORS: Record<JobStatus, string> = {
 };
 
 export const STATUS_BADGE: Record<JobStatus, string> = {
-  dilamar: "bg-blue-500/10 text-blue-500 border-blue-500/20",
-  interview: "bg-amber-500/10 text-amber-500 border-amber-500/20",
-  penawaran: "bg-green-500/10 text-green-500 border-green-500/20",
+  dilamar: "bg-blue-500/10 text-blue-800 dark:text-blue-200 border-blue-500/20",
+  interview: "bg-accent text-accent-foreground border-border",
+  penawaran: "bg-secondary text-primary border-border",
   ditolak: "bg-destructive/10 text-destructive border-destructive/20",
 };
 
@@ -38,7 +38,7 @@ export const JOB_TYPE_LABELS: Record<JobType, string> = {
 
 export const KANBAN_COLUMNS: { id: JobStatus; label: string }[] = [
   { id: "dilamar", label: "Dilamar" },
-  { id: "interview", label: "Interview" },
+  { id: "interview", label: "Wawancara" },
   { id: "penawaran", label: "Penawaran" },
   { id: "ditolak", label: "Ditolak" },
 ];

@@ -1,5 +1,6 @@
 "use client";
 
+import type { DragEndEvent, DragStartEvent } from "@dnd-kit/core";
 import {
   Briefcase,
   Building2,
@@ -33,8 +34,8 @@ import { formatDate } from "@/lib/utils/format";
 interface JobTrackerKanbanProps {
   columns: Record<string, JobApplication[]>;
   onColumnsChange: (columns: Record<string, JobApplication[]>) => void;
-  onDragStart: (event: any) => void;
-  onDragEnd: (event: any) => void;
+  onDragStart: (event: DragStartEvent) => void;
+  onDragEnd: (event: DragEndEvent) => void;
   onItemClick: (job: JobApplication) => void;
   onItemEdit: (job: JobApplication) => void;
   onItemDelete: (job: JobApplication) => void;
@@ -66,7 +67,7 @@ export function JobTrackerKanban({
             <KanbanColumn
               key={status}
               value={status}
-              className={cn("rounded-none border p-4", STATUS_COLORS[statusId])}
+              className={cn("rounded-2xl border p-4", STATUS_COLORS[statusId])}
             >
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -75,7 +76,7 @@ export function JobTrackerKanban({
                   </h3>
                   <span
                     className={cn(
-                      "rounded-none px-2 py-0.5 text-xs font-bold",
+                      "rounded-full px-2 py-0.5 text-xs font-bold",
                       STATUS_BADGE[statusId],
                     )}
                   >
@@ -95,7 +96,7 @@ export function JobTrackerKanban({
 
               <div className="flex min-h-25 flex-col gap-3">
                 {tasks.length === 0 && (
-                  <div className="border-border/50 bg-background/20 rounded-none border border-dashed py-8 text-center">
+                  <div className="border-border/50 bg-background/20 rounded-xl border border-dashed py-8 text-center">
                     <Briefcase className="text-muted-foreground/30 mx-auto mb-2 h-5 w-5" />
                     <p className="text-muted-foreground/50 text-xs">Kosong</p>
                   </div>
@@ -116,7 +117,7 @@ export function JobTrackerKanban({
         })}
       </KanbanBoard>
       <KanbanOverlay>
-        <div className="bg-primary/10 size-full rounded-none border-2 border-dashed" />
+        <div className="bg-primary/10 size-full rounded-xl border-2 border-dashed" />
       </KanbanOverlay>
     </Kanban>
   );
@@ -148,7 +149,7 @@ function JobCard({
       {...props}
       onClick={() => onItemClick?.(job)}
     >
-      <div className="group glass hover:border-primary/20 border-border/50 relative cursor-pointer rounded-none border p-4 text-left shadow-sm transition-all">
+      <div className="group glass hover:border-primary/20 border-border/50 relative cursor-pointer rounded-xl border p-4 text-left transition-colors">
         <div className="flex flex-col gap-2">
           <div className="flex items-start justify-between gap-2">
             <div>
@@ -187,7 +188,7 @@ function JobCard({
           </div>
 
           <div className="flex items-center justify-between pt-1">
-            <div className="bg-muted text-muted-foreground rounded-none px-2 py-0.5 text-[10px] font-medium">
+            <div className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-[10px] font-medium">
               {job.type}
             </div>
             {job.appliedDate && (

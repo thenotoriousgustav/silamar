@@ -8,5 +8,4 @@ export { getJobsAction } from "./get-jobs-action";
 export { getTrackersAction } from "./get-trackers-action";
 export { getUserResumes as getUserResumesAction } from "./get-user-resumes";
 export { getUserCoverLetters as getUserCoverLettersAction } from "./get-user-cover-letters";
-export { scrapeLinkedInJob as scrapeLinkedInJobAction } from "./scrape-linkedin-job";
-export type { LinkedInJobData } from "./scrape-linkedin-job";
+export { importJobLink as importJobLinkAction } from "./import-job-link";

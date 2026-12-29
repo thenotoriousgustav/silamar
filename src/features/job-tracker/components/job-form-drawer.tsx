@@ -1,29 +1,22 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import {
-  Briefcase,
-  Building2,
-  CalendarDays,
-  DollarSign,
   ExternalLink,
   FileText,
-  Globe,
   Info,
   Link2,
   Loader2,
-  MapPin,
   Sparkles,
   Trash2,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { FormDatePicker } from "@/components/shared/form-date-picker";
-import { FormFieldLabel } from "@/components/shared/form-field-label";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Drawer,
@@ -33,13 +26,21 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import {
   createJobAction,
   getUserCoverLettersAction,
   getUserResumesAction,
-  scrapeLinkedInJobAction,
+  importJobLinkAction,
   updateJobAction,
 } from "@/features/job-tracker/actions";
 import {
@@ -50,16 +51,18 @@ import {
   type JobApplication,
   type JobStatus,
 } from "@/features/job-tracker/types";
+import type { JobExtensionDraft } from "@/lib/job-extension-draft";
 import { cn } from "@/lib/utils";
 import { triggerSuccessConfetti } from "@/lib/utils/confetti";
 
+import { getJobLinkStatus } from "../actions/get-job-link-status";
 import {
   type JobApplicationFormValues,
   jobApplicationSchema,
 } from "../schemas";
 
-import { JobAiAssistant } from "./job-ai-assistant";
 import { CoverLetterSelectorDialog } from "./cover-letter-selector-dialog";
+import { JobAiAssistant } from "./job-ai-assistant";
 import { ResumeSelectorDialog } from "./resume-selector-dialog";
 
 interface JobFormDrawerProps {
@@ -69,6 +72,8 @@ interface JobFormDrawerProps {
   onSuccess?: () => void;
   onDelete?: (job: JobApplication) => void;
   trackerId?: string | null;
+  focusImport?: boolean;
+  extensionDraft?: JobExtensionDraft | null;
 }
 
 export function JobFormDrawer({
@@ -78,60 +83,69 @@ export function JobFormDrawer({
   onSuccess,
   onDelete,
   trackerId,
+  focusImport = false,
+  extensionDraft,
 }: JobFormDrawerProps) {
-  const _queryClient = useQueryClient();
   const [isResumeSelectorOpen, setIsResumeSelectorOpen] = useState(false);
   const [isCoverLetterSelectorOpen, setIsCoverLetterSelectorOpen] =
     useState(false);
   const [activeTab, setActiveTab] = useState("detail");
-  const [linkedinUrl, setLinkedinUrl] = useState("");
+  const [importUrl, setImportUrl] = useState("");
+  const [importMessage, setImportMessage] = useState("");
+  const importInput = useRef<HTMLInputElement>(null);
+  const importedLogo = useRef<string | undefined>(undefined);
   const isEdit = !!job;
 
-  const scrapeMutation = useMutation({
-    mutationFn: (url: string) => scrapeLinkedInJobAction(url),
+  const importMutation = useMutation({
+    mutationFn: importJobLinkAction,
     onSuccess: (result) => {
-      if (result.success) {
-        const data = result.data;
-        form.setValue("position", data.position, { shouldDirty: true });
-        form.setValue("company", data.company, { shouldDirty: true });
-        if (data.description)
-          form.setValue("description", data.description, { shouldDirty: true });
-        if (data.location)
-          form.setValue("location", data.location, { shouldDirty: true });
-        if (data.salary)
-          form.setValue("salary", data.salary, { shouldDirty: true });
-        if (data.jobUrl)
-          form.setValue("jobUrl", data.jobUrl, { shouldDirty: true });
-
-        // Map LinkedIn type to our enum
-        if (data.type) {
-          const typeMap: Record<string, string> = {
-            "full-time": "full-time",
-            "part-time": "part-time",
-            internship: "internship",
-            contract: "contract",
-            freelance: "freelance",
-          };
-          const normalizedType = data.type.toLowerCase().replace(/\s+/g, "-");
-          const mappedType = typeMap[normalizedType];
-          if (mappedType) {
-            form.setValue("type", mappedType as any, { shouldDirty: true });
-          }
-        }
-
-        toast.success("Data berhasil diambil dari LinkedIn! 🎉");
-        setLinkedinUrl("");
-      } else {
-        toast.error(result.error);
+      if (!result.success) {
+        setImportMessage(result.error);
+        return;
       }
+
+      const { jobUrl, fields, message } = result.data;
+      const options = { shouldDirty: true, shouldValidate: true };
+      form.setValue("jobUrl", jobUrl, options);
+      if (fields?.position)
+        form.setValue(
+          "position",
+          fields.position.trim().slice(0, 200),
+          options,
+        );
+      if (fields?.company)
+        form.setValue("company", fields.company.trim().slice(0, 200), options);
+      if (fields?.location)
+        form.setValue(
+          "location",
+          fields.location.trim().slice(0, 200),
+          options,
+        );
+      if (fields?.salary)
+        form.setValue("salary", fields.salary.trim().slice(0, 100), options);
+      if (fields?.description)
+        form.setValue(
+          "description",
+          fields.description.slice(0, 5000),
+          options,
+        );
+      if (fields?.type) form.setValue("type", fields.type, options);
+      importedLogo.current = fields?.logoUrl?.startsWith("https://")
+        ? fields.logoUrl
+        : undefined;
+      setImportMessage(
+        message ??
+          "Data lowongan diisi. Periksa dan lengkapi sebelum menyimpan.",
+      );
     },
-    onError: () => {
-      toast.error("Gagal mengambil data dari LinkedIn");
-    },
+    onError: () =>
+      setImportMessage(
+        "Impor gagal. Coba lagi atau isi formulir secara manual.",
+      ),
   });
 
   const mutation = useMutation({
-    mutationFn: (values: JobApplicationFormValues) => {
+    mutationFn: async (values: JobApplicationFormValues) => {
       const payload = {
         ...values,
         appliedDate: values.appliedDate
@@ -141,28 +155,36 @@ export function JobFormDrawer({
           ? values.interviewDate.toISOString()
           : undefined,
       };
-      if (isEdit && job) {
-        return updateJobAction(job.id, payload);
-      }
-      return createJobAction({
-        ...payload,
-        trackerId: values.trackerId || trackerId,
-      });
+      const result =
+        isEdit && job
+          ? await updateJobAction(job.id, payload)
+          : await createJobAction({
+              ...payload,
+              trackerId: values.trackerId || trackerId,
+              logoUrl: importedLogo.current,
+            });
+      if (!result.success) throw new Error(result.error);
+      return result.data;
     },
-    onSuccess: (data, variables) => {
+    onSuccess: (_, variables) => {
       toast.success(isEdit ? "Lamaran diperbarui" : "Lamaran ditambahkan");
 
       if (variables.status === "penawaran") {
         triggerSuccessConfetti();
       }
 
-      if (!isEdit) form.reset();
-      if (!isEdit) onOpenChange(false);
+      if (!isEdit) {
+        form.reset();
+        setImportUrl("");
+        setImportMessage("");
+        importedLogo.current = undefined;
+        onOpenChange(false);
+      }
       onSuccess?.();
     },
     onError: (error) => {
       console.error(error);
-      toast.error("Terjadi kesalahan saat menyimpan data");
+      toast.error(error.message || "Terjadi kesalahan saat menyimpan data");
     },
   });
 
@@ -195,14 +217,20 @@ export function JobFormDrawer({
     enabled: open,
   });
 
+  const extensionStatus = useQuery({
+    queryKey: ["job-link-status", extensionDraft?.jobUrl],
+    queryFn: () => getJobLinkStatus(extensionDraft?.jobUrl ?? ""),
+    enabled: open && !!extensionDraft,
+  });
+
   useEffect(() => {
     if (job) {
       form.reset({
         company: job.company,
         position: job.position,
         location: job.location || "",
-        status: job.status as any,
-        type: job.type as any,
+        status: job.status,
+        type: job.type,
         jobUrl: job.jobUrl || "",
         salary: job.salary || "",
         resumeId: job.resumeId || null,
@@ -216,22 +244,27 @@ export function JobFormDrawer({
     } else {
       form.reset({
         company: "",
-        position: "",
+        position: extensionDraft?.title ?? "",
         location: "",
         status: "dilamar",
         type: "full-time",
-        jobUrl: "",
+        jobUrl: extensionDraft?.jobUrl ?? "",
         salary: "",
         resumeId: null,
         coverLetterId: null,
         appliedDate: new Date(),
         interviewDate: undefined,
-        description: "",
+        description: extensionDraft?.description ?? "",
       });
     }
     // Reset to detail tab when opening
-    if (open) setActiveTab("detail");
-  }, [job, form, open]);
+    if (open) {
+      setActiveTab("detail");
+      setImportUrl(extensionDraft?.jobUrl ?? "");
+      setImportMessage("");
+      importedLogo.current = undefined;
+    }
+  }, [extensionDraft, job, form, open]);
 
   const onSubmit = (values: JobApplicationFormValues) => {
     mutation.mutate(values);
@@ -243,23 +276,36 @@ export function JobFormDrawer({
         open={open}
         onOpenChange={(newOpen) => {
           // Prevent drawer from closing if a selector dialog is open
-          if (!newOpen && (isResumeSelectorOpen || isCoverLetterSelectorOpen))
+          if (
+            !newOpen &&
+            (isResumeSelectorOpen ||
+              isCoverLetterSelectorOpen ||
+              importMutation.isPending)
+          )
             return;
           onOpenChange(newOpen);
         }}
         direction="right"
       >
-        <DrawerContent className="flex h-full w-full flex-col data-[vaul-drawer-direction=right]:sm:max-w-2xl">
+        <DrawerContent
+          className="flex h-full w-full flex-col data-[vaul-drawer-direction=right]:sm:max-w-2xl"
+          onOpenAutoFocus={(event) => {
+            if (focusImport && importInput.current) {
+              event.preventDefault();
+              importInput.current.focus();
+            }
+          }}
+        >
           <DrawerHeader className="shrink-0 border-b pb-4">
             <div className="flex items-center justify-between">
               <div>
                 <DrawerTitle className="text-xl font-bold">
                   {isEdit ? "Detail Lamaran" : "Tambah Lamaran"}
                 </DrawerTitle>
-                <DrawerDescription>
+                <DrawerDescription className="sr-only">
                   {isEdit
-                    ? "Informasi lengkap mengenai lamaran kerja Anda."
-                    : "Catat detail lamaran kerja baru kamu."}
+                    ? "Edit data lamaran."
+                    : "Formulir lamaran kerja baru."}
                 </DrawerDescription>
               </div>
               {isEdit && (
@@ -284,7 +330,7 @@ export function JobFormDrawer({
               <div className="px-5 pt-4">
                 <TabsList
                   variant="line"
-                  className="h-10 w-full justify-start rounded-none border-b"
+                  className="h-10 w-full justify-start border-b"
                 >
                   <TabsTrigger
                     value="detail"
@@ -312,13 +358,13 @@ export function JobFormDrawer({
                 className="custom-scrollbar flex-1 overflow-y-auto px-5 py-6"
               >
                 {isEdit && job && (
-                  <div className="bg-muted/30 border-border/50 mb-6 flex items-center justify-between rounded-none border p-4">
+                  <div className="bg-muted/30 border-border/50 mb-6 flex items-center justify-between rounded-xl border p-4">
                     <div className="flex items-center gap-3">
-                      <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-none">
+                      <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-lg">
                         <Info className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-muted-foreground text-[10px] font-bold tracking-wider uppercase">
+                        <p className="text-muted-foreground text-xs font-medium">
                           Status Saat Ini
                         </p>
                         <p className="text-sm font-semibold capitalize">
@@ -333,62 +379,80 @@ export function JobFormDrawer({
                 )}
 
                 <div className="space-y-4">
-                  {/* LinkedIn Import — only show for new jobs */}
+                  {extensionDraft && (
+                    <p
+                      role="status"
+                      className="bg-secondary rounded-lg px-3 py-2 text-sm"
+                    >
+                      {extensionStatus.isPending
+                        ? "Memeriksa riwayat lamaran…"
+                        : extensionStatus.data?.state === "tracked"
+                          ? `Lowongan ini sudah dicatat. Status: ${JOB_STATUS_LABELS[extensionStatus.data.status]}.`
+                          : extensionStatus.data?.state === "new"
+                            ? "Lowongan ini belum tercatat di Job Tracker kamu."
+                            : extensionStatus.data?.state === "login"
+                              ? "Masuk ke SiLamar untuk melihat riwayat dan mencatat lamaran."
+                              : "Riwayat lamaran belum bisa diperiksa."}
+                    </p>
+                  )}
+                  {/* Import a link when adding a job. */}
                   {!isEdit && (
-                    <div className="border-primary/20 bg-primary/5 space-y-3 border p-4">
-                      <div className="flex items-center gap-2">
-                        <Link2 className="text-primary h-4 w-4" />
-                        <p className="text-xs font-bold">
-                          Import dari LinkedIn
-                        </p>
-                      </div>
+                    <div className="bg-secondary space-y-2 rounded-xl p-4">
+                      <Label htmlFor="job-import-url">
+                        Impor tautan lowongan
+                      </Label>
                       <div className="flex gap-2">
                         <Input
-                          value={linkedinUrl}
-                          onChange={(e) => setLinkedinUrl(e.target.value)}
-                          placeholder="Paste LinkedIn job URL..."
+                          id="job-import-url"
+                          ref={importInput}
+                          type="url"
+                          value={importUrl}
+                          disabled={importMutation.isPending}
+                          onChange={(e) => setImportUrl(e.target.value)}
+                          placeholder="https://…"
                           className="bg-background text-sm"
                           onKeyDown={(e) => {
-                            if (e.key === "Enter" && linkedinUrl.trim()) {
+                            if (e.key === "Enter") {
                               e.preventDefault();
-                              scrapeMutation.mutate(linkedinUrl.trim());
+                              if (importUrl.trim() && !importMutation.isPending)
+                                importMutation.mutate(importUrl.trim());
                             }
                           }}
                         />
                         <Button
                           type="button"
-                          variant="default"
+                          variant="outline"
                           size="sm"
                           className="shrink-0 gap-2 px-4"
                           disabled={
-                            !linkedinUrl.trim() || scrapeMutation.isPending
+                            !importUrl.trim() || importMutation.isPending
                           }
                           onClick={() =>
-                            scrapeMutation.mutate(linkedinUrl.trim())
+                            importMutation.mutate(importUrl.trim())
                           }
                         >
-                          {scrapeMutation.isPending ? (
+                          {importMutation.isPending ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
                           ) : (
-                            <Sparkles className="h-3.5 w-3.5" />
+                            <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
                           )}
-                          {scrapeMutation.isPending ? "Scraping..." : "Import"}
+                          {importMutation.isPending ? "Mengimpor…" : "Impor"}
                         </Button>
                       </div>
-                      <p className="text-muted-foreground text-[10px]">
-                        Contoh: https://www.linkedin.com/jobs/view/1234567890
-                        atau URL dengan currentJobId
+                      <p
+                        className="text-muted-foreground text-xs"
+                        role="status"
+                      >
+                        {importMessage ||
+                          "Isi otomatis untuk LinkedIn, Greenhouse, dan Lever. Tautan Indeed dan JobStreet bisa ditambahkan, lalu isi detailnya di sini."}
                       </p>
                     </div>
                   )}
 
                   <div className="space-y-2">
-                    <FormFieldLabel
-                      icon={<Building2 className="h-3.5 w-3.5" />}
-                    >
-                      Nama Perusahaan
-                    </FormFieldLabel>
+                    <Label htmlFor="job-company">Nama Perusahaan</Label>
                     <Input
+                      id="job-company"
                       {...form.register("company")}
                       className="bg-background"
                       placeholder="Google, Tokopedia, dll..."
@@ -396,24 +460,20 @@ export function JobFormDrawer({
                   </div>
 
                   <div className="space-y-2">
-                    <FormFieldLabel
-                      icon={<Briefcase className="h-3.5 w-3.5" />}
-                    >
-                      Posisi Pekerjaan
-                    </FormFieldLabel>
+                    <Label htmlFor="job-position">Posisi Pekerjaan</Label>
                     <Input
+                      id="job-position"
                       {...form.register("position")}
                       className="bg-background"
                       placeholder="Frontend Developer, dll..."
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <FormFieldLabel icon={<MapPin className="h-3.5 w-3.5" />}>
-                        Lokasi
-                      </FormFieldLabel>
+                      <Label htmlFor="job-location">Lokasi</Label>
                       <Input
+                        id="job-location"
                         {...form.register("location")}
                         className="bg-background"
                         placeholder="Jakarta, Remote..."
@@ -421,50 +481,89 @@ export function JobFormDrawer({
                     </div>
 
                     <div className="space-y-2">
-                      <FormFieldLabel
-                        icon={<CalendarDays className="h-3.5 w-3.5" />}
-                      >
-                        Tipe Kerja
-                      </FormFieldLabel>
-                      <select
-                        {...form.register("type")}
-                        className="border-input bg-background focus-visible:ring-primary flex h-9 w-full rounded-none border px-3 py-1 text-sm shadow-sm transition-colors focus-visible:ring-1 focus-visible:outline-none"
-                      >
-                        {Object.entries(JOB_TYPE_LABELS).map(
-                          ([value, label]) => (
-                            <option key={value} value={value}>
-                              {label}
-                            </option>
-                          ),
+                      <Label htmlFor="job-type">Tipe kerja</Label>
+                      <Controller
+                        control={form.control}
+                        name="type"
+                        render={({ field, fieldState }) => (
+                          <Select
+                            name={field.name}
+                            value={field.value}
+                            onValueChange={field.onChange}
+                          >
+                            <SelectTrigger
+                              id="job-type"
+                              ref={field.ref}
+                              onBlur={field.onBlur}
+                              aria-invalid={fieldState.invalid}
+                              className="bg-background w-full text-sm"
+                              data-vaul-no-drag
+                            >
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent
+                              position="popper"
+                              className="z-100"
+                              data-vaul-no-drag
+                            >
+                              {Object.entries(JOB_TYPE_LABELS).map(
+                                ([value, label]) => (
+                                  <SelectItem key={value} value={value}>
+                                    {label}
+                                  </SelectItem>
+                                ),
+                              )}
+                            </SelectContent>
+                          </Select>
                         )}
-                      </select>
+                      />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <FormFieldLabel>Status Lamaran</FormFieldLabel>
-                    <select
-                      {...form.register("status")}
-                      className="border-input bg-background focus-visible:ring-primary flex h-9 w-full rounded-none border px-3 py-1 text-sm shadow-sm transition-colors focus-visible:ring-1 focus-visible:outline-none"
-                    >
-                      {Object.entries(JOB_STATUS_LABELS).map(
-                        ([value, label]) => (
-                          <option key={value} value={value}>
-                            {label}
-                          </option>
-                        ),
+                    <Label htmlFor="job-status">Status lamaran</Label>
+                    <Controller
+                      control={form.control}
+                      name="status"
+                      render={({ field, fieldState }) => (
+                        <Select
+                          name={field.name}
+                          value={field.value}
+                          onValueChange={field.onChange}
+                        >
+                          <SelectTrigger
+                            id="job-status"
+                            ref={field.ref}
+                            onBlur={field.onBlur}
+                            aria-invalid={fieldState.invalid}
+                            className="bg-background w-full text-sm"
+                            data-vaul-no-drag
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent
+                            position="popper"
+                            className="z-100"
+                            data-vaul-no-drag
+                          >
+                            {Object.entries(JOB_STATUS_LABELS).map(
+                              ([value, label]) => (
+                                <SelectItem key={value} value={value}>
+                                  {label}
+                                </SelectItem>
+                              ),
+                            )}
+                          </SelectContent>
+                        </Select>
                       )}
-                    </select>
+                    />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <FormFieldLabel
-                        icon={<DollarSign className="h-3.5 w-3.5" />}
-                      >
-                        Estimasi Gaji
-                      </FormFieldLabel>
+                      <Label htmlFor="job-salary">Estimasi Gaji</Label>
                       <Input
+                        id="job-salary"
                         {...form.register("salary")}
                         className="bg-background"
                         placeholder="10jt - 15jt"
@@ -472,11 +571,10 @@ export function JobFormDrawer({
                     </div>
 
                     <div className="space-y-2">
-                      <FormFieldLabel icon={<Globe className="h-3.5 w-3.5" />}>
-                        Link Lowongan
-                      </FormFieldLabel>
+                      <Label htmlFor="job-jobUrl">Link Lowongan</Label>
                       <div className="flex gap-2">
                         <Input
+                          id="job-jobUrl"
                           {...form.register("jobUrl")}
                           className="bg-background"
                           placeholder="https://..."
@@ -502,15 +600,13 @@ export function JobFormDrawer({
                   </div>
 
                   <div className="space-y-2">
-                    <FormFieldLabel icon={<FileText className="h-3.5 w-3.5" />}>
-                      Resume yang Digunakan
-                    </FormFieldLabel>
+                    <Label>CV (opsional)</Label>
                     <Controller
                       control={form.control}
                       name="resumeId"
                       render={({ field }) => {
                         const selectedResume = userResumes.find(
-                          (r: any) => r.id === field.value,
+                          (r) => r.id === field.value,
                         );
                         return (
                           <>
@@ -518,7 +614,7 @@ export function JobFormDrawer({
                               type="button"
                               onClick={() => setIsResumeSelectorOpen(true)}
                               className={cn(
-                                "bg-background hover:border-primary/50 flex w-full items-center justify-between border px-4 py-3 text-left transition-all",
+                                "bg-background hover:border-primary/50 flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left transition-colors",
                                 !field.value &&
                                   "text-muted-foreground border-dashed",
                               )}
@@ -526,7 +622,7 @@ export function JobFormDrawer({
                               <div className="flex items-center gap-3 overflow-hidden">
                                 <div
                                   className={cn(
-                                    "flex h-10 w-10 shrink-0 items-center justify-center rounded-none",
+                                    "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
                                     field.value
                                       ? "bg-primary/10 text-primary"
                                       : "bg-muted text-muted-foreground",
@@ -536,17 +632,16 @@ export function JobFormDrawer({
                                 </div>
                                 <div className="min-w-0">
                                   <p className="truncate text-sm font-bold">
-                                    {selectedResume?.title || "Pilih Resume"}
+                                    {selectedResume?.title || "Pilih CV"}
                                   </p>
                                   {selectedResume?.atsScore && (
-                                    <p className="text-primary flex items-center gap-1 text-[10px] font-bold tracking-wider uppercase">
-                                      <Sparkles className="h-3 w-3" />{" "}
-                                      {selectedResume.atsScore}% ATS Score
+                                    <p className="text-primary flex items-center gap-1 text-xs font-medium">
+                                      {selectedResume.atsScore}% skor ATS
                                     </p>
                                   )}
                                 </div>
                               </div>
-                              <div className="text-muted-foreground border-muted-foreground/30 hover:bg-muted shrink-0 border px-2 py-1 text-[10px] font-bold tracking-tighter uppercase transition-colors">
+                              <div className="text-muted-foreground border-muted-foreground/30 hover:bg-muted shrink-0 rounded-md border px-2 py-1 text-xs font-medium transition-colors">
                                 {field.value ? "Ganti" : "Pilih"}
                               </div>
                             </button>
@@ -555,35 +650,33 @@ export function JobFormDrawer({
                       }}
                     />
                     {userResumes.length === 0 && (
-                      <p className="text-muted-foreground text-[10px]">
-                        Kamu belum memiliki resume.{" "}
+                      <p className="text-muted-foreground text-xs">
+                        Belum ada CV.{" "}
                         <a
                           href="/documents/resumes"
                           className="text-primary font-bold hover:underline"
                         >
-                          Buat sekarang?
+                          Buat dokumen
                         </a>
                       </p>
                     )}
                   </div>
 
                   <div className="space-y-2">
-                    <FormFieldLabel icon={<FileText className="h-3.5 w-3.5" />}>
-                      Cover Letter yang Digunakan
-                    </FormFieldLabel>
+                    <Label>Surat lamaran (opsional)</Label>
                     <Controller
                       control={form.control}
                       name="coverLetterId"
                       render={({ field }) => {
                         const selectedCoverLetter = userCoverLetters.find(
-                          (c: any) => c.id === field.value,
+                          (c) => c.id === field.value,
                         );
                         return (
                           <button
                             type="button"
                             onClick={() => setIsCoverLetterSelectorOpen(true)}
                             className={cn(
-                              "bg-background hover:border-primary/50 flex w-full items-center justify-between border px-4 py-3 text-left transition-all",
+                              "bg-background hover:border-primary/50 flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left transition-colors",
                               !field.value &&
                                 "text-muted-foreground border-dashed",
                             )}
@@ -591,7 +684,7 @@ export function JobFormDrawer({
                             <div className="flex items-center gap-3 overflow-hidden">
                               <div
                                 className={cn(
-                                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-none",
+                                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
                                   field.value
                                     ? "bg-primary/10 text-primary"
                                     : "bg-muted text-muted-foreground",
@@ -602,16 +695,16 @@ export function JobFormDrawer({
                               <div className="min-w-0">
                                 <p className="truncate text-sm font-bold">
                                   {selectedCoverLetter?.title ||
-                                    "Pilih Cover Letter"}
+                                    "Pilih surat lamaran"}
                                 </p>
                                 {selectedCoverLetter?.company && (
-                                  <p className="text-muted-foreground truncate text-[10px] font-bold tracking-wider uppercase">
+                                  <p className="text-muted-foreground truncate text-xs font-medium">
                                     {selectedCoverLetter.company}
                                   </p>
                                 )}
                               </div>
                             </div>
-                            <div className="text-muted-foreground border-muted-foreground/30 hover:bg-muted shrink-0 border px-2 py-1 text-[10px] font-bold tracking-tighter uppercase transition-colors">
+                            <div className="text-muted-foreground border-muted-foreground/30 hover:bg-muted shrink-0 rounded-md border px-2 py-1 text-xs font-medium transition-colors">
                               {field.value ? "Ganti" : "Pilih"}
                             </div>
                           </button>
@@ -619,25 +712,21 @@ export function JobFormDrawer({
                       }}
                     />
                     {userCoverLetters.length === 0 && (
-                      <p className="text-muted-foreground text-[10px]">
-                        Kamu belum memiliki cover letter.{" "}
+                      <p className="text-muted-foreground text-xs">
+                        Belum ada surat lamaran.{" "}
                         <a
                           href="/documents/cover-letter"
                           className="text-primary font-bold hover:underline"
                         >
-                          Buat sekarang?
+                          Buat dokumen
                         </a>
                       </p>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <FormFieldLabel
-                        icon={<CalendarDays className="h-3.5 w-3.5" />}
-                      >
-                        Tanggal Lamar
-                      </FormFieldLabel>
+                      <Label>Tanggal Lamar</Label>
                       <Controller
                         control={form.control}
                         name="appliedDate"
@@ -652,11 +741,7 @@ export function JobFormDrawer({
                     </div>
 
                     <div className="space-y-2">
-                      <FormFieldLabel
-                        icon={<CalendarDays className="h-3.5 w-3.5" />}
-                      >
-                        Jadwal Interview
-                      </FormFieldLabel>
+                      <Label>Jadwal Interview</Label>
                       <Controller
                         control={form.control}
                         name="interviewDate"
@@ -672,11 +757,12 @@ export function JobFormDrawer({
                   </div>
 
                   <div className="space-y-2">
-                    <FormFieldLabel>Deskripsi Pekerjaan</FormFieldLabel>
+                    <Label htmlFor="job-description">Deskripsi Pekerjaan</Label>
                     <Textarea
+                      id="job-description"
                       {...form.register("description")}
-                      placeholder="Tempel Job Description di sini untuk analisa AI..."
-                      className="bg-background min-h-48 rounded-none"
+                      placeholder="Tempel deskripsi lowongan"
+                      className="bg-background min-h-32"
                     />
                   </div>
                 </div>
@@ -704,15 +790,17 @@ export function JobFormDrawer({
                 type="submit"
                 form="job-form"
                 className="h-11 w-full text-sm font-bold"
-                disabled={mutation.isPending}
+                disabled={mutation.isPending || importMutation.isPending}
               >
                 {mutation.isPending ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     Menyimpan...
                   </>
+                ) : isEdit ? (
+                  "Simpan perubahan"
                 ) : (
-                  "Simpan Perubahan"
+                  "Tambah lamaran"
                 )}
               </Button>
             </div>

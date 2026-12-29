@@ -1,12 +1,15 @@
 "use client";
 
 import type { JobApplication } from "@/features/job-tracker/types";
+import type { JobExtensionDraft } from "@/lib/job-extension-draft";
 
 import { DeleteJobDialog } from "./delete-job-dialog";
 import { JobFormDrawer } from "./job-form-drawer";
 
 interface JobTrackerDialogsProps {
   isAddOpen: boolean;
+  focusImport: boolean;
+  extensionDraft: JobExtensionDraft | null;
   setIsAddOpen: (open: boolean) => void;
   selectedJob: JobApplication | null;
   isDetailOpen: boolean;
@@ -21,6 +24,8 @@ interface JobTrackerDialogsProps {
 
 export function JobTrackerDialogs({
   isAddOpen,
+  focusImport,
+  extensionDraft,
   setIsAddOpen,
   selectedJob,
   isDetailOpen,
@@ -37,6 +42,8 @@ export function JobTrackerDialogs({
       <JobFormDrawer
         job={null}
         open={isAddOpen}
+        focusImport={focusImport}
+        extensionDraft={extensionDraft}
         onOpenChange={setIsAddOpen}
         onSuccess={onAddSuccess}
         trackerId={trackerId}

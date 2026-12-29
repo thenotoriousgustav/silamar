@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "SiLamar",
+  "version": "0.1.0",
+  "description": "Simpan tautan lowongan, cek kecocokan CV, dan tinjau isian formulir lamaran.",
+  "permissions": ["activeTab", "contextMenus", "scripting", "storage"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "SiLamar" }
+}

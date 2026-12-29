@@ -36,7 +36,7 @@ export function JobTrackerTable({
   onDeleteJob,
 }: JobTrackerTableProps) {
   return (
-    <div className="rounded-none border-none bg-transparent">
+    <div className="rounded-md border-none bg-transparent">
       <DataTable
         table={table}
         onRowClick={onRowClick}
@@ -45,7 +45,7 @@ export function JobTrackerTable({
           <>
             <ContextMenuItem
               onClick={() => onEditJob(job)}
-              className="rounded-none"
+              className="rounded-md"
             >
               <PencilLine className="mr-2 h-3.5 w-3.5" />
               Edit Detail
@@ -53,16 +53,16 @@ export function JobTrackerTable({
             {job.jobUrl && (
               <ContextMenuItem
                 onClick={() => window.open(job.jobUrl!, "_blank")}
-                className="rounded-none"
+                className="rounded-md"
               >
                 <ExternalLink className="mr-2 h-3.5 w-3.5" />
                 Buka Link
               </ContextMenuItem>
             )}
-            <ContextMenuSeparator className="rounded-none" />
+            <ContextMenuSeparator />
             <ContextMenuItem
               onClick={() => onDeleteJob(job)}
-              className="text-destructive focus:bg-destructive/10 focus:text-destructive rounded-none"
+              className="text-destructive focus:bg-destructive/10 focus:text-destructive rounded-md"
             >
               <Trash2 className="mr-2 h-3.5 w-3.5" />
               Hapus
@@ -83,7 +83,7 @@ export function JobTrackerTable({
               <ActionBarSeparator />
               <ActionBarGroup>
                 <ActionBarItem
-                  className="bg-destructive/10 text-destructive hover:bg-destructive/20 h-8 rounded-none px-3 text-xs font-bold"
+                  className="bg-destructive/10 text-destructive hover:bg-destructive/20 h-8 rounded-md px-3 text-xs font-bold"
                   onClick={() => {
                     const selectedRows = table
                       .getFilteredSelectedRowModel()
@@ -102,7 +102,7 @@ export function JobTrackerTable({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 rounded-none"
+                  className="h-8 w-8 rounded-md"
                 >
                   <X className="h-4 w-4" />
                 </Button>

@@ -10,26 +10,28 @@ interface JobTrackerHeaderProps {
   view: "kanban" | "table";
   onViewChange: (view: "kanban" | "table") => void;
   onAddClick: () => void;
-  onLinkedInImportClick: () => void;
+  onImportClick: () => void;
 }
 
 export function JobTrackerHeader({
   view,
   onViewChange,
   onAddClick,
-  onLinkedInImportClick,
+  onImportClick,
 }: JobTrackerHeaderProps) {
   return (
     <PageHeader
-      title="Job Tracker"
-      description="Track semua lamaran kerja kamu dalam satu papan"
+      title="Lamaran kerja"
+      description="Catat lowongan dan perbarui status lamaranmu."
     >
-      <div className="flex items-center gap-3">
-        <div className="border-border bg-card flex rounded-none border p-1">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="border-border bg-card flex rounded-xl border p-0.5">
           <button
+            type="button"
+            aria-pressed={view === "table"}
             onClick={() => onViewChange("table")}
             className={cn(
-              "flex items-center gap-1.5 rounded-none px-3 py-1.5 text-xs font-medium transition-all",
+              "flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
               view === "table"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground",
@@ -39,9 +41,11 @@ export function JobTrackerHeader({
             Tabel
           </button>
           <button
+            type="button"
+            aria-pressed={view === "kanban"}
             onClick={() => onViewChange("kanban")}
             className={cn(
-              "flex items-center gap-1.5 rounded-none px-3 py-1.5 text-xs font-medium transition-all",
+              "flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
               view === "kanban"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground",
@@ -52,19 +56,19 @@ export function JobTrackerHeader({
           </button>
         </div>
         <Button
-          onClick={onLinkedInImportClick}
+          onClick={onImportClick}
           variant="outline"
-          className="flex items-center gap-2 rounded-none px-4 py-5 text-sm font-semibold transition-all"
+          className="h-10 px-3 text-sm font-semibold"
         >
           <Link2 className="h-4 w-4" />
-          Import LinkedIn
+          Impor lowongan
         </Button>
         <Button
           onClick={onAddClick}
-          className="bg-primary text-primary-foreground hover:bg-primary/90 flex items-center gap-2 rounded-none px-4 py-5 text-sm font-semibold transition-all"
+          className="h-10 px-3 text-sm font-semibold"
         >
           <Plus className="h-4 w-4" />
-          Tambah Lamaran
+          Tambah lamaran
         </Button>
       </div>
     </PageHeader>

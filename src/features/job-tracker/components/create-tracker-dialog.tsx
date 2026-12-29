@@ -50,12 +50,12 @@ export function CreateTrackerDialog({
     try {
       setIsLoading(true);
       await createTrackerAction(values);
-      toast.success("Tracker berhasil dibuat");
+      toast.success("Pelacak lamaran dibuat");
       queryClient.invalidateQueries({ queryKey: ["trackers"] });
       form.reset();
       setOpen(false);
-    } catch (_error) {
-      toast.error("Gagal membuat tracker");
+    } catch {
+      toast.error("Gagal membuat pelacak lamaran");
     } finally {
       setIsLoading(false);
     }
@@ -65,7 +65,12 @@ export function CreateTrackerDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         {trigger || (
-          <Button variant="ghost" size="icon" className="h-6 w-6">
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Tambah pelacak lamaran"
+            className="size-8"
+          >
             <Plus className="h-4 w-4" />
           </Button>
         )}
@@ -73,29 +78,29 @@ export function CreateTrackerDialog({
       <DialogContent className="sm:max-w-sm">
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <DialogHeader>
-            <DialogTitle>Buat Tracker Baru</DialogTitle>
+            <DialogTitle>Buat pelacak lamaran</DialogTitle>
             <DialogDescription>
-              Beri nama untuk tracker pekerjaan baru Anda. Contoh: "Job Tracker
-              2026" atau "Cari Magang".
+              Kelompokkan lamaran sesuai kebutuhan, misalnya untuk mencari
+              magang.
             </DialogDescription>
           </DialogHeader>
           <FieldGroup className="py-4">
             <Field>
-              <FieldLabel htmlFor="tracker-name">Nama Tracker</FieldLabel>
+              <FieldLabel htmlFor="tracker-name">Nama pelacak</FieldLabel>
               <Input
                 id="tracker-name"
-                placeholder="Masukkan nama tracker..."
+                placeholder="Cari magang"
                 {...form.register("name")}
               />
               <FieldError errors={[form.formState.errors.name]} />
             </Field>
             <Field>
               <FieldLabel htmlFor="tracker-description">
-                Deskripsi (Opsional)
+                Deskripsi (opsional)
               </FieldLabel>
               <Input
                 id="tracker-description"
-                placeholder="Contoh: Fokus ke posisi frontend..."
+                placeholder="Fokus ke posisi frontend"
                 {...form.register("description")}
               />
             </Field>
@@ -105,7 +110,7 @@ export function CreateTrackerDialog({
               <Button variant="outline">Batal</Button>
             </DialogClose>
             <Button type="submit" disabled={isLoading}>
-              {isLoading ? "Menyimpan..." : "Buat Tracker"}
+              {isLoading ? "Menyimpan..." : "Buat pelacak"}
             </Button>
           </DialogFooter>
         </form>

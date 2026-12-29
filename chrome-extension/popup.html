@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SiLamar</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <h1>SiLamar</h1>
+      <p id="page-title">Membuka tab aktif…</p>
+    </header>
+    <main>
+      <div class="actions">
+        <button id="save-job" type="button" disabled>Simpan lowongan</button>
+        <button id="check-status" type="button" class="secondary" disabled>
+          Cek status lamaran
+        </button>
+        <button id="check-match" type="button" class="secondary" disabled>
+          Cek kecocokan CV
+        </button>
+      </div>
+      <details>
+        <summary>Deskripsi lowongan</summary>
+        <label for="job-description">Teks untuk cek kecocokan CV</label>
+        <textarea
+          id="job-description"
+          maxlength="5000"
+          rows="3"
+          placeholder="Tempel deskripsi, atau simpan teks pilihan lewat menu klik kanan."
+        ></textarea>
+      </details>
+      <details>
+        <summary>Lowongan tersimpan</summary>
+        <ul id="saved-jobs"></ul>
+      </details>
+      <details id="autofill">
+        <summary>Isi formulir lamaran</summary>
+        <p id="fill-help">
+          Tinjau isian sebelum menerapkannya ke halaman. Kirim lamaran sendiri
+          setelah memeriksa formulir.
+        </p>
+        <div class="fields">
+          <label>Nama lengkap <input id="name" autocomplete="name" /></label>
+          <label
+            >Nama depan <input id="givenName" autocomplete="given-name"
+          /></label>
+          <label
+            >Nama belakang <input id="familyName" autocomplete="family-name"
+          /></label>
+          <label
+            >Email <input id="email" type="email" autocomplete="email"
+          /></label>
+          <label
+            >Nomor telepon <input id="phone" type="tel" autocomplete="tel"
+          /></label>
+          <label
+            >Kota domisili <input id="location" autocomplete="address-level2"
+          /></label>
+          <label>Profil LinkedIn <input id="linkedin" type="url" /></label>
+          <label>Kapan bisa mulai <input id="availability" /></label>
+          <label>Ekspektasi gaji <input id="salary" /></label>
+          <label
+            >CV PDF
+            <input id="resume" type="file" accept="application/pdf,.pdf"
+          /></label>
+        </div>
+        <div class="actions">
+          <button id="save-profile" type="button" class="secondary">
+            Simpan profil di Chrome
+          </button>
+          <button id="preview" type="button" disabled>Tinjau isian</button>
+        </div>
+        <section id="preview-panel" hidden>
+          <h2>Isian yang akan digunakan</h2>
+          <ul id="preview-fields"></ul>
+          <button id="apply" type="button">Terapkan isian</button>
+        </section>
+      </details>
+      <details>
+        <summary>Pengaturan</summary>
+        <label for="origin">Alamat SiLamar</label>
+        <div class="actions">
+          <input id="origin" type="url" />
+          <button id="save-origin" type="button" class="secondary">
+            Simpan
+          </button>
+        </div>
+      </details>
+      <p id="notice" role="status"></p>
+    </main>
+  </body>
+</html>

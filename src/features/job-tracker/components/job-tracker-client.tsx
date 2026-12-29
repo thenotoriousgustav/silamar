@@ -1,9 +1,9 @@
 "use client";
 
-import type { DragEndEvent } from "@dnd-kit/core";
+import type { DragEndEvent, DragStartEvent } from "@dnd-kit/core";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import {
@@ -18,6 +18,10 @@ import {
 } from "@/features/job-tracker/constants";
 import type { JobApplication, JobStatus } from "@/features/job-tracker/types";
 import { useDataTable } from "@/hooks/use-data-table";
+import {
+  consumeJobExtensionDraft,
+  type JobExtensionDraft,
+} from "@/lib/job-extension-draft";
 import { triggerSuccessConfetti } from "@/lib/utils/confetti";
 
 import { JobTrackerTable } from "./data-table/job-tracker-table";
@@ -26,7 +30,6 @@ import { JobTrackerDialogs } from "./job-tracker-dialogs";
 import { JobTrackerHeader } from "./job-tracker-header";
 import { JobTrackerStats } from "./job-tracker-stats";
 import { JobTrackerKanban } from "./kanban/job-tracker-kanban";
-import { LinkedInImportDialog } from "./linkedin-import-dialog";
 
 interface JobTrackerClientProps {
   initialJobs: JobApplication[];
@@ -50,12 +53,21 @@ export function JobTrackerClient({
     document.cookie = `${VIEW_PREFERENCE_KEY}=${newView}; path=/; max-age=31536000; SameSite=Lax`;
   };
 
-  const [isAddOpen, setIsAddOpen] = useState(false);
+  const [extensionDraft, setExtensionDraft] =
+    useState<JobExtensionDraft | null>(null);
+  const [addMode, setAddMode] = useState<"manual" | "import" | null>(null);
   const [selectedJob, setSelectedJob] = useState<JobApplication | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [jobToDelete, setJobToDelete] = useState<JobApplication | null>(null);
-  const [isLinkedInImportOpen, setIsLinkedInImportOpen] = useState(false);
   const [localJobs, setLocalJobs] = useState<JobApplication[]>(initialJobs);
+
+  useEffect(() => {
+    const draft = consumeJobExtensionDraft();
+    if (draft) {
+      setExtensionDraft(draft);
+      setAddMode("manual");
+    }
+  }, []);
 
   // Sync drawer with URL jobId
   useEffect(() => {
@@ -71,18 +83,21 @@ export function JobTrackerClient({
     }
   }, [searchParams, localJobs]);
 
-  const updateUrl = (jobId: string | null) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (jobId) {
-      params.set("jobId", jobId);
-    } else {
-      params.delete("jobId");
-    }
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-  };
+  const updateUrl = useCallback(
+    (jobId: string | null) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (jobId) {
+        params.set("jobId", jobId);
+      } else {
+        params.delete("jobId");
+      }
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    },
+    [pathname, router, searchParams],
+  );
 
   const currentQueryParams = useMemo(() => {
-    const params: any = {};
+    const params: Record<string, string | string[]> = {};
     searchParams.forEach((value, key) => {
       if (key === "jobId") return; // Skip jobId for data fetching
       if (["type", "status"].includes(key)) {
@@ -102,6 +117,7 @@ export function JobTrackerClient({
     });
     return params;
   }, [searchParams]);
+  const trackerId = searchParams.get("trackerId") ?? undefined;
 
   const {
     data: jobs,
@@ -109,7 +125,7 @@ export function JobTrackerClient({
     isFetching,
   } = useQuery<JobApplication[]>({
     queryKey: ["jobs", currentQueryParams],
-    queryFn: () => getJobsAction(currentQueryParams) as any,
+    queryFn: () => getJobsAction(currentQueryParams),
     initialData: undefined,
   });
 
@@ -135,7 +151,7 @@ export function JobTrackerClient({
 
   const updateStatusMutation = useMutation({
     mutationFn: ({ id, status }: { id: string; status: string }) =>
-      updateJobAction(id, { status: status as any }),
+      updateJobAction(id, { status }),
     onSuccess: (_, variables) => {
       if (variables.status === "penawaran") {
         triggerSuccessConfetti();
@@ -149,19 +165,21 @@ export function JobTrackerClient({
     },
   });
 
-  const handleOpenDetail = (job: JobApplication) => {
-    updateUrl(job.id);
-  };
-
-  const handleEditJob = (job: JobApplication) => {
-    updateUrl(job.id);
-  };
+  const handleOpenDetail = useCallback(
+    (job: JobApplication) => {
+      updateUrl(job.id);
+    },
+    [updateUrl],
+  );
 
   // Table Logic
   const columns = useMemo(
     () =>
-      getJobTrackerColumns({ onEdit: handleEditJob, onDelete: setJobToDelete }),
-    [],
+      getJobTrackerColumns({
+        onEdit: handleOpenDetail,
+        onDelete: setJobToDelete,
+      }),
+    [handleOpenDetail],
   );
 
   const { table } = useDataTable({
@@ -220,7 +238,7 @@ export function JobTrackerClient({
 
   const dragStartStatusRef = useRef<string | null>(null);
 
-  const handleDragStart = (event: any) => {
+  const handleDragStart = (event: DragStartEvent) => {
     const { active } = event;
     const activeId = active.id as string;
     const job = localJobs.find((j) => j.id === activeId);
@@ -259,14 +277,14 @@ export function JobTrackerClient({
 
   return (
     <div className="space-y-6">
-      <JobTrackerStats jobs={localJobs} />
-
       <JobTrackerHeader
         view={view}
         onViewChange={handleViewChange}
-        onAddClick={() => setIsAddOpen(true)}
-        onLinkedInImportClick={() => setIsLinkedInImportOpen(true)}
+        onAddClick={() => setAddMode("manual")}
+        onImportClick={() => setAddMode("import")}
       />
+
+      <JobTrackerStats jobs={localJobs} />
 
       {view === "kanban" ? (
         <JobTrackerKanban
@@ -275,7 +293,7 @@ export function JobTrackerClient({
           onDragStart={handleDragStart}
           onDragEnd={handleDragEnd}
           onItemClick={handleOpenDetail}
-          onItemEdit={handleEditJob}
+          onItemEdit={handleOpenDetail}
           onItemDelete={setJobToDelete}
         />
       ) : (
@@ -283,14 +301,19 @@ export function JobTrackerClient({
           table={table}
           isLoading={isLoading || isFetching}
           onRowClick={handleOpenDetail}
-          onEditJob={handleEditJob}
+          onEditJob={handleOpenDetail}
           onDeleteJob={setJobToDelete}
         />
       )}
 
       <JobTrackerDialogs
-        isAddOpen={isAddOpen}
-        setIsAddOpen={setIsAddOpen}
+        isAddOpen={addMode !== null}
+        focusImport={addMode === "import"}
+        extensionDraft={extensionDraft}
+        setIsAddOpen={(open) => {
+          if (!open) setExtensionDraft(null);
+          setAddMode(open ? (addMode ?? "manual") : null);
+        }}
         selectedJob={selectedJob}
         isDetailOpen={isDetailOpen}
         setIsDetailOpen={(open) => {
@@ -307,13 +330,7 @@ export function JobTrackerClient({
           queryClient.invalidateQueries({ queryKey: ["jobs"] });
         }}
         onConfirmDelete={(id) => deleteMutation.mutate(id)}
-        trackerId={currentQueryParams.trackerId}
-      />
-
-      <LinkedInImportDialog
-        open={isLinkedInImportOpen}
-        onOpenChange={setIsLinkedInImportOpen}
-        trackerId={currentQueryParams.trackerId}
+        trackerId={trackerId}
       />
     </div>
   );

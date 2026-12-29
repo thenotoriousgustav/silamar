@@ -64,8 +64,8 @@ export function getJobTrackerColumns({
             onCheckedChange={(value) =>
               table.toggleAllPageRowsSelected(!!value)
             }
-            aria-label="Select all"
-            className="translate-y-0.5"
+            aria-label="Pilih semua lamaran"
+            className="size-6 translate-y-0.5 sm:size-4"
           />
         </div>
       ),
@@ -78,8 +78,8 @@ export function getJobTrackerColumns({
           <Checkbox
             checked={row.getIsSelected()}
             onCheckedChange={(value) => row.toggleSelected(!!value)}
-            aria-label="Select row"
-            className="translate-y-0.5"
+            aria-label={`Pilih lamaran ${row.original.position}`}
+            className="size-6 translate-y-0.5 sm:size-4"
           />
         </div>
       ),
@@ -132,7 +132,7 @@ export function getJobTrackerColumns({
       cell: ({ row }) => {
         const type = row.getValue("type") as JobType;
         return (
-          <div className="bg-muted text-muted-foreground w-fit rounded-none px-2 py-0.5 text-[10px] font-medium tracking-wider whitespace-nowrap uppercase">
+          <div className="bg-muted text-muted-foreground w-fit rounded-full px-2 py-0.5 text-[10px] font-medium tracking-wider whitespace-nowrap ">
             {JOB_TYPE_LABELS[type] || type}
           </div>
         );
@@ -162,7 +162,7 @@ export function getJobTrackerColumns({
         return (
           <span
             className={cn(
-              "rounded-none px-2.5 py-0.5 text-[10px] font-bold uppercase",
+              "rounded-full px-2.5 py-0.5 text-[10px] font-bold ",
               STATUS_BADGE[status],
             )}
           >
@@ -260,20 +260,20 @@ export function getJobTrackerColumns({
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 rounded-none"
+                className="h-8 w-8 rounded-md"
                 onClick={(e) => e.stopPropagation()}
               >
                 <MoreHorizontal className="h-4 w-4" />
                 <span className="sr-only">Open menu</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="rounded-none">
+            <DropdownMenuContent align="end">
               <DropdownMenuItem
                 onClick={(e) => {
                   e.stopPropagation();
                   onEdit(row.original);
                 }}
-                className="rounded-none"
+                className="rounded-md"
               >
                 <PencilLine className="mr-2 h-3.5 w-3.5" />
                 Edit Detail
@@ -284,19 +284,19 @@ export function getJobTrackerColumns({
                     e.stopPropagation();
                     window.open(row.original.jobUrl!, "_blank");
                   }}
-                  className="rounded-none"
+                  className="rounded-md"
                 >
                   <ExternalLink className="mr-2 h-3.5 w-3.5" />
                   Buka Link
                 </DropdownMenuItem>
               )}
-              <DropdownMenuSeparator className="rounded-none" />
+              <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={(e) => {
                   e.stopPropagation();
                   onDelete(row.original);
                 }}
-                className="text-destructive focus:bg-destructive/10 focus:text-destructive rounded-none"
+                className="text-destructive focus:bg-destructive/10 focus:text-destructive rounded-md"
               >
                 <Trash2 className="mr-2 h-3.5 w-3.5" />
                 Hapus
